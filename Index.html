@@ -1,0 +1,2587 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ข้อมูลหลังคาเรือน">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.svg">
+  <title>ระบบข้อมูลหลังคาเรือน ตำบลคำใหญ่</title>
+  <style>
+    :root {
+      --ink: #16212f;
+      --muted: #667085;
+      --line: #d9e2ec;
+      --surface: #ffffff;
+      --soft: #f5f8fb;
+      --brand: #0f766e;
+      --blue: #2563eb;
+      --rose: #e11d48;
+      --amber: #d97706;
+      --green: #16a34a;
+      --shadow: 0 18px 48px rgba(21, 36, 56, .16);
+      font-family: "Leelawadee UI", "Sarabun", "Noto Sans Thai", "Segoe UI", Tahoma, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #eef4f8;
+      min-height: 100vh;
+      letter-spacing: 0;
+      font-family: "Leelawadee UI", "Sarabun", "Noto Sans Thai", "Segoe UI", Tahoma, sans-serif;
+      font-size: 15px;
+      line-height: 1.58;
+      text-rendering: geometricPrecision;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    button, input, select, textarea {
+      font: inherit;
+      letter-spacing: 0;
+    }
+    button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary { background: #e6eef5; color: var(--ink); }
+    button.ghost { background: transparent; color: var(--brand); border: 1px solid var(--line); }
+    button.danger { background: var(--rose); }
+    button.icon {
+      width: 44px;
+      padding: 0;
+      display: inline-grid;
+      place-items: center;
+      font-size: 20px;
+    }
+    input, select, textarea {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+    select {
+      appearance: auto;
+      -webkit-appearance: menulist;
+      background-color: #fff;
+    }
+    textarea { min-height: 86px; resize: vertical; }
+    label { display: grid; gap: 6px; color: #334155; font-size: 13px; font-weight: 600; line-height: 1.45; }
+    .app { min-height: 100vh; }
+    #app {
+      display: block;
+      min-height: 100vh;
+      background: transparent;
+      color: var(--ink);
+      opacity: 1;
+      visibility: visible;
+    }
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: linear-gradient(140deg, #0f766e, #2563eb);
+    }
+    .login-panel {
+      width: min(480px, 100%);
+      background: rgba(255,255,255,.96);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .login-head { padding: 24px; background: #fff; border-bottom: 1px solid var(--line); }
+    .login-head h1 { margin: 0 0 6px; font-size: 25px; line-height: 1.32; font-weight: 700; }
+    .login-head p { margin: 0; color: var(--muted); }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--soft); }
+    .tabs button { border-radius: 0; background: transparent; color: var(--muted); }
+    .tabs button.active { color: var(--brand); background: #fff; }
+    .form { display: grid; gap: 14px; padding: 20px; }
+    .register-guide {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid #cfe8e4;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #f0fdfa, #ffffff);
+    }
+    .guide-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #0f766e;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .guide-title span {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #ccfbf1;
+      color: #0f766e;
+      font-weight: 700;
+    }
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .sample-box {
+      min-width: 0;
+      padding: 9px 10px;
+      border: 1px solid rgba(15, 118, 110, .16);
+      border-radius: 8px;
+      background: rgba(255,255,255,.82);
+      line-height: 1.35;
+    }
+    .sample-box span {
+      display: block;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .sample-box strong {
+      display: block;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .guide-steps {
+      margin: 0;
+      padding-left: 20px;
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.58;
+    }
+    .guide-steps li { margin: 4px 0; }
+    .guide-note {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #eef6ff;
+      color: #1e3a8a;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .manual-frame {
+      width: 100%;
+      min-height: min(72vh, 820px);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .grid { display: grid; gap: 12px; }
+    .grid.two { grid-template-columns: repeat(2, 1fr); }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    .shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(255,255,255,.94);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .mark { width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; background: #dff7ef; color: var(--brand); font-weight: 700; }
+    .brand strong, .brand span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand span { color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .top-action {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(148, 163, 184, .42);
+      background: #f1f7fb;
+      color: #26364a;
+      box-shadow: 0 6px 16px rgba(21,36,56,.08);
+      white-space: nowrap;
+    }
+    .top-action:hover {
+      border-color: rgba(15, 118, 110, .42);
+      background: #e5f4f1;
+      color: var(--brand);
+    }
+    .top-action.logout {
+      background: #fff1f2;
+      color: #9f1239;
+      border-color: #fecdd3;
+    }
+    .top-action.logout:hover { background: #ffe4e6; }
+    .top-action-icon {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(255,255,255,.72);
+      font-size: 16px;
+      line-height: 1;
+    }
+    .top-action-text {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    main { padding: 14px; max-width: 1180px; width: 100%; margin: 0 auto; }
+    .bottom-nav {
+      position: sticky;
+      bottom: 0;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: #fff;
+      border-top: 1px solid var(--line);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    }
+    .nav-btn {
+      min-height: 56px;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 4px;
+      display: grid;
+      justify-items: center;
+      gap: 2px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .nav-btn b { font-size: 20px; line-height: 1; }
+    .nav-btn.active { background: #e5f4f1; color: var(--brand); }
+    .section-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 14px; }
+    h2 { margin: 0; font-size: 22px; line-height: 1.34; font-weight: 700; }
+    h3 { margin: 0; font-size: 19px; line-height: 1.35; font-weight: 700; }
+    .subtle { color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: 0 10px 28px rgba(21,36,56,.07);
+    }
+    .stat span { color: var(--muted); font-size: 12.5px; }
+    .stat strong { display: block; margin-top: 6px; font-size: 26px; font-family: "Leelawadee UI", "Sarabun", "Noto Sans Thai", sans-serif; font-weight: 700; line-height: 1.15; }
+    .stat.green { border-top: 4px solid var(--green); }
+    .stat.blue { border-top: 4px solid var(--blue); }
+    .stat.amber { border-top: 4px solid var(--amber); }
+    .stat.rose { border-top: 4px solid var(--rose); }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-top: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(21,36,56,.06);
+    }
+    .panel-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 14px; border-bottom: 1px solid var(--line); }
+    .panel-body { padding: 14px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 13px; line-height: 1.5; }
+    th { color: #475569; background: #f7fafc; position: sticky; top: 0; font-weight: 700; }
+    .list { display: grid; gap: 10px; }
+    .item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .item-row { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .badge { display: inline-flex; align-items: center; min-height: 26px; padding: 4px 8px; border-radius: 999px; background: #edf2f7; color: #334155; font-size: 12px; font-weight: 600; line-height: 1.35; }
+    .badge.ok { background: #dcfce7; color: #166534; }
+    .badge.warn { background: #fef3c7; color: #92400e; }
+    .badge.stop { background: #ffe4e6; color: #9f1239; }
+    .badge.review-pending { background: #fef3c7; color: #92400e; }
+    .badge.review-ok { background: #dcfce7; color: #166534; }
+    .badge.review-fix { background: #ffe4e6; color: #9f1239; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .toolbar {
+      display: grid;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid rgba(148, 163, 184, .34);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(21,36,56,.05);
+      margin-bottom: 12px;
+    }
+    .toolbar-row {
+      display: grid;
+      grid-template-columns: 1fr repeat(3, minmax(150px, .35fr));
+      gap: 8px;
+      align-items: end;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-pill {
+      min-height: 36px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: #334155;
+      box-shadow: none;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .filter-pill.active {
+      border-color: rgba(15, 118, 110, .72);
+      background: #e5f4f1;
+      color: var(--brand);
+    }
+    .choice-field { display: grid; gap: 8px; }
+    .choice-label { color: #334155; font-size: 13px; font-weight: 600; line-height: 1.45; }
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
+    .choice-grid.village-choice { grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)); }
+    .choice-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: #334155;
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .choice-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      width: 1px;
+      height: 1px;
+    }
+    .choice-option:has(input:checked) {
+      border-color: rgba(15, 118, 110, .72);
+      background: #e5f4f1;
+      color: var(--brand);
+      box-shadow: inset 0 0 0 1px rgba(15, 118, 110, .16);
+    }
+    .hidden { display: none !important; }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: end;
+      background: rgba(15, 23, 42, .42);
+      padding: 12px;
+    }
+    .modal.show { display: flex; }
+    .dialog {
+      width: min(760px, 100%);
+      max-height: 92vh;
+      overflow: auto;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+    .dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; z-index: 1; }
+    .dialog-body { padding: 14px; display: grid; gap: 14px; }
+    .toast { position: fixed; left: 12px; right: 12px; bottom: 84px; z-index: 80; display: grid; gap: 8px; pointer-events: none; }
+    .toast div { background: #111827; color: #fff; padding: 12px 14px; border-radius: 8px; box-shadow: var(--shadow); }
+    .copyright { text-align: center; color: var(--muted); font-size: 12px; padding: 10px 14px 84px; }
+    @media (min-width: 860px) {
+      .cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .bottom-nav { left: 50%; transform: translateX(-50%); width: min(760px, calc(100% - 32px)); bottom: 14px; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
+      .copyright { padding-bottom: 92px; }
+      .modal { align-items: center; }
+      .grid.md-two { grid-template-columns: repeat(2, 1fr); }
+      .grid.md-three { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .grid.two, .grid.three { grid-template-columns: 1fr; }
+      table { min-width: 680px; }
+      .brand strong { max-width: 190px; }
+    }
+    body {
+      background:
+        linear-gradient(180deg, #eaf2f6 0, #f8fbfd 310px, #eef4f8 100%);
+    }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, .16);
+    }
+    button:active { transform: translateY(1px); }
+    button.secondary, button.ghost { box-shadow: none; }
+    input:focus, select:focus, textarea:focus {
+      outline: 3px solid rgba(15, 118, 110, .14);
+      border-color: rgba(15, 118, 110, .68);
+    }
+    .login-panel, .panel, .item, .stat, .dialog { border-color: rgba(148, 163, 184, .34); }
+    .login-head {
+      background: linear-gradient(180deg, #ffffff, #f8fbfd);
+      padding: 28px;
+    }
+    .tabs { padding: 6px; gap: 6px; }
+    .tabs button { border-radius: 8px; box-shadow: none; }
+    .tabs button.active { box-shadow: 0 8px 22px rgba(21, 36, 56, .10); }
+    .topbar {
+      padding: 10px 14px;
+      border-bottom-color: rgba(148, 163, 184, .30);
+      box-shadow: 0 8px 28px rgba(21, 36, 56, .06);
+    }
+    .topbar .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: nowrap;
+      width: auto;
+    }
+    .topbar .actions button { width: 40px; flex: 0 0 auto; }
+    .mark {
+      background: linear-gradient(135deg, #0f766e, #2563eb);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(15, 118, 110, .24);
+    }
+    main { padding: 14px 14px 18px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      gap: 16px;
+      margin: 8px 0 14px;
+      padding: 18px;
+      border-radius: 8px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(255,255,255,.18), transparent 28%),
+        linear-gradient(120deg, #084248, #1966a0);
+      box-shadow: var(--shadow);
+    }
+    .hero h2 { color: #fff; font-size: 25px; }
+    .hero .subtle { color: rgba(255,255,255,.76); }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-actions button { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.34); color: #fff; box-shadow: none; }
+    .hero-actions button.primary-light { background: #fff; color: #0f766e; }
+    .hero-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .hero-metric {
+      min-height: 76px;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 8px;
+      background: rgba(255,255,255,.12);
+    }
+    .hero-metric span { display: block; font-size: 12.5px; color: rgba(255,255,255,.72); font-weight: 500; line-height: 1.4; }
+    .hero-metric strong { display: block; margin-top: 4px; font-size: 25px; font-family: "Leelawadee UI", "Sarabun", "Noto Sans Thai", sans-serif; font-weight: 700; line-height: 1.12; }
+    .section-title {
+      margin: 16px 0 12px;
+      align-items: flex-end;
+    }
+    .section-title h2 { font-size: 22px; line-height: 1.34; }
+    .section-title .actions { justify-content: flex-end; }
+    .cards { gap: 12px; }
+    .stat {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 10px;
+      min-height: 112px;
+      padding: 16px;
+    }
+    .stat::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 3px;
+      background: #cbd5e1;
+    }
+    .stat.green::after { background: var(--green); }
+    .stat.blue::after { background: var(--blue); }
+    .stat.amber::after { background: var(--amber); }
+    .stat.rose::after { background: var(--rose); }
+    .stat span { grid-column: 1 / 2; color: #64748b; font-weight: 600; line-height: 1.35; }
+    .stat strong { grid-column: 1 / 2; margin-top: 0; font-size: 30px; letter-spacing: 0; }
+    .stat small { grid-column: 1 / -1; color: #64748b; font-size: 12px; line-height: 1.45; }
+    .stat-icon {
+      grid-column: 2 / 3;
+      grid-row: 1 / 3;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #eef6f5;
+      color: var(--brand);
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .stat.blue .stat-icon { background: #eaf1ff; color: var(--blue); }
+    .stat.amber .stat-icon { background: #fff4df; color: var(--amber); }
+    .stat.rose .stat-icon { background: #fff0f3; color: var(--rose); }
+    .panel { margin-top: 14px; box-shadow: 0 14px 34px rgba(21,36,56,.08); }
+    .panel-head { background: linear-gradient(180deg, #fff, #f8fbfd); }
+    .table-wrap {
+      border-radius: 0 0 8px 8px;
+      scrollbar-width: thin;
+    }
+    th {
+      background: #f2f7fa;
+      color: #334155;
+      font-size: 12px;
+      text-transform: none;
+      line-height: 1.45;
+    }
+    tr:hover td { background: #f8fbfd; }
+    .list.cards-list {
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      align-items: start;
+    }
+    .item {
+      padding: 14px;
+      gap: 12px;
+      box-shadow: 0 10px 28px rgba(21,36,56,.06);
+    }
+    .item:hover { border-color: rgba(15, 118, 110, .36); }
+    .item-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .house-pin {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #e5f4f1;
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .item-title strong { display: block; font-size: 18px; line-height: 1.35; font-weight: 700; }
+    .item-title .subtle { margin-top: 2px; }
+    .actions button { min-height: 40px; padding: 8px 12px; }
+    .badge { border: 1px solid rgba(148, 163, 184, .25); }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .quick-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid rgba(148, 163, 184, .34);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(21,36,56,.06);
+    }
+    .quick-card b { display: block; font-weight: 700; line-height: 1.35; }
+    .quick-card span { color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .quick-card button { width: 42px; height: 42px; padding: 0; border-radius: 8px; }
+    .bar-list { display: grid; gap: 10px; }
+    .bar-row { display: grid; grid-template-columns: minmax(120px, 1fr) 3fr auto; align-items: center; gap: 10px; font-size: 13px; line-height: 1.45; }
+    .bar-row b { font-weight: 600; }
+    .bar-track { height: 10px; border-radius: 999px; background: #e8eef5; overflow: hidden; }
+    .bar-fill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #0f766e, #2563eb); }
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .analysis-card {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid rgba(148, 163, 184, .34);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .analysis-card h3 { font-size: 16px; }
+    .stack-bars { display: grid; gap: 8px; }
+    .stack-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .stack-row-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .stack-track {
+      grid-column: 1 / -1;
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8eef5;
+    }
+    .stack-fill { display: block; height: 100%; border-radius: inherit; background: var(--brand); }
+    .stack-fill.tone-1 { background: #0f766e; }
+    .stack-fill.tone-2 { background: #2563eb; }
+    .stack-fill.tone-3 { background: #d97706; }
+    .stack-fill.tone-4 { background: #e11d48; }
+    .matrix { display: grid; gap: 8px; }
+    .matrix-row {
+      display: grid;
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid rgba(148, 163, 184, .28);
+      border-radius: 8px;
+      background: #f8fbfd;
+    }
+    .matrix-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .matrix-head strong { line-height: 1.35; }
+    .report-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+    }
+    .report-chip {
+      display: grid;
+      gap: 2px;
+      padding: 12px;
+      border: 1px solid rgba(148, 163, 184, .34);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .report-chip span { color: var(--muted); font-size: 12px; }
+    .report-chip strong { font-size: 22px; line-height: 1.15; }
+    .map-list { display: grid; gap: 8px; }
+    .map-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid rgba(148, 163, 184, .30);
+      border-radius: 8px;
+      background: #f8fbfd;
+    }
+    .coord {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #edf2f7;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .coord.ok { background: #dcfce7; color: #166534; }
+    .coord.missing { background: #fff4df; color: #92400e; }
+    .empty-state {
+      min-height: 180px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .empty-state strong { display: block; color: var(--ink); margin-bottom: 4px; font-size: 18px; line-height: 1.35; }
+    .bottom-nav {
+      box-shadow: 0 -10px 32px rgba(21,36,56,.10);
+    }
+    .nav-btn { box-shadow: none; }
+    .nav-btn b {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+    }
+    .nav-btn.active b { background: rgba(15, 118, 110, .12); }
+    @media (min-width: 860px) {
+      .hero {
+        grid-template-columns: 1.2fr .8fr;
+        align-items: end;
+        min-height: 228px;
+        padding: 24px;
+      }
+      .hero-metrics { grid-template-columns: repeat(3, 1fr); }
+      main { padding-bottom: 104px; }
+    }
+    @media (max-width: 620px) {
+      .hero { padding: 16px; }
+      .hero-metrics { grid-template-columns: 1fr; }
+      .section-title { align-items: stretch; flex-direction: column; }
+      .section-title .actions, .section-title button { width: 100%; }
+      .bar-row { grid-template-columns: 1fr auto; }
+      .bar-track { grid-column: 1 / -1; grid-row: 2; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .stat { min-height: 104px; padding: 14px; }
+      .stat strong { font-size: 26px; }
+      .stat-icon { width: 36px; height: 36px; font-size: 18px; }
+    }
+    .mobile-village-list { display: none; }
+    @media (max-width: 520px) {
+      html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+      body { font-size: 14px; line-height: 1.52; }
+      .shell {
+        padding-top: calc(112px + env(safe-area-inset-top));
+      }
+      .login-wrap { min-height: 100svh; padding: 10px; place-items: start center; }
+      .login-panel { margin-top: 10px; width: 100%; }
+      .login-head { padding: 18px 16px; }
+      .login-head h1 { font-size: 21px; }
+      .form { padding: 14px; gap: 12px; }
+      .register-guide { padding: 12px; gap: 10px; }
+      .sample-grid { grid-template-columns: 1fr; gap: 7px; }
+      .guide-title { align-items: flex-start; }
+      .guide-title span { flex-basis: 32px; width: 32px; height: 32px; font-size: 12px; }
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 40;
+        flex-wrap: wrap;
+        padding: calc(8px + env(safe-area-inset-top)) 10px 8px;
+        gap: 8px;
+        background: rgba(255,255,255,.97);
+        box-shadow: 0 10px 28px rgba(21,36,56,.12);
+        backdrop-filter: blur(10px);
+      }
+      .topbar .actions { display: flex; gap: 6px; width: auto; }
+      .topbar .actions button { width: 38px; min-height: 38px; padding: 0; }
+      .top-actions {
+        flex: 0 0 100%;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .top-action {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+        padding: 8px 10px;
+      }
+      .top-action-text {
+        white-space: normal;
+        text-align: left;
+        font-size: 12px;
+      }
+      .mark { width: 36px; height: 36px; font-size: 13px; }
+      .brand strong { max-width: 168px; font-size: 14px; line-height: 1.25; }
+      .brand span { max-width: 190px; font-size: 11px; }
+      button.icon { width: 40px; min-height: 40px; }
+      main { padding: 10px 10px 84px; }
+      .hero { margin: 6px 0 12px; padding: 14px; gap: 12px; }
+      .hero h2 { font-size: 21px; line-height: 1.3; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      .hero-actions button { width: 100%; min-height: 42px; }
+      .hero-metric { min-height: 62px; padding: 10px; }
+      .hero-metric strong { font-size: 22px; }
+      .section-title { margin: 12px 0 10px; gap: 8px; }
+      .section-title h2 { font-size: 20px; }
+      .subtle { font-size: 12px; }
+      .cards { grid-template-columns: 1fr; gap: 8px; }
+      .stat { min-height: auto; padding: 12px; grid-template-columns: 1fr 34px; }
+      .stat strong { font-size: 24px; }
+      .stat-icon { width: 34px; height: 34px; font-size: 16px; }
+      .quick-grid { grid-template-columns: 1fr; gap: 8px; }
+      .quick-card { padding: 12px; }
+      .analysis-grid { grid-template-columns: 1fr; gap: 8px; }
+      .analysis-card { padding: 12px; }
+      .matrix-row { padding: 9px; }
+      .stack-row-label { white-space: normal; }
+      .map-row { grid-template-columns: 1fr; }
+      .map-row .actions { grid-template-columns: 1fr; }
+      .panel { margin-top: 10px; border-radius: 8px; }
+      .panel-head { padding: 12px; align-items: flex-start; flex-direction: column; }
+      .panel-head button { width: 100%; }
+      .panel-body { padding: 12px; }
+      .desktop-table { display: none; }
+      .mobile-village-list { display: grid; gap: 8px; }
+      .village-card {
+        display: grid;
+        gap: 8px;
+        padding: 12px;
+        border: 1px solid rgba(148, 163, 184, .34);
+        border-radius: 8px;
+        background: #fff;
+      }
+      .village-card-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+      .village-card-head strong { line-height: 1.35; }
+      .mini-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .mini-stats span { display: flex; justify-content: space-between; gap: 8px; padding: 7px 8px; border-radius: 8px; background: #f5f8fb; font-size: 12px; }
+      .list.cards-list { grid-template-columns: 1fr; gap: 8px; }
+      .item { padding: 12px; gap: 10px; }
+      .item-row { align-items: flex-start; }
+      .item-title { gap: 8px; }
+      .house-pin { width: 38px; height: 38px; font-size: 18px; }
+      .item-title strong { font-size: 16px; }
+      .actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      .actions button { width: 100%; min-height: 40px; }
+      .toolbar { padding: 10px; }
+      .toolbar-row { grid-template-columns: 1fr; }
+      .filter-pills { display: grid; grid-template-columns: 1fr; }
+      .filter-pill { width: 100%; border-radius: 8px; justify-content: flex-start; }
+      .choice-grid { grid-template-columns: 1fr; }
+      .choice-option { justify-content: flex-start; text-align: left; min-height: 44px; }
+      .bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 5px 5px calc(5px + env(safe-area-inset-bottom));
+      }
+      .nav-btn { min-height: 52px; font-size: 10.5px; padding: 5px 2px; }
+      .nav-btn b { font-size: 18px; }
+      .copyright { padding: 8px 10px 74px; font-size: 11px; }
+      .modal {
+        padding: 8px;
+        align-items: flex-start;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .dialog {
+        width: 100%;
+        max-height: none;
+        overflow: visible;
+        border-radius: 8px;
+        margin: 0 auto 16px;
+      }
+      .dialog-head { padding: 12px; }
+      .dialog-body { padding: 12px; gap: 12px; overflow: visible; }
+      input, select, textarea { min-height: 42px; padding: 9px 10px; }
+      select {
+        min-height: 46px;
+        font-size: 16px;
+        touch-action: manipulation;
+      }
+      table { min-width: 620px; }
+      th, td { font-size: 12px; padding: 8px 6px; }
+    }
+    @media (max-width: 380px) {
+      .brand strong { max-width: 142px; }
+      .brand span { max-width: 160px; }
+      .mini-stats { grid-template-columns: 1fr; }
+      .nav-btn { font-size: 10px; }
+    }
+    body.file-mode * {
+      text-shadow: none !important;
+      filter: none !important;
+      backdrop-filter: none !important;
+    }
+    body.file-mode .panel,
+    body.file-mode .item,
+    body.file-mode .stat,
+    body.file-mode .quick-card,
+    body.file-mode .analysis-card,
+    body.file-mode .login-panel {
+      box-shadow: none !important;
+    }
+    .loading-popup {
+      position: fixed;
+      inset: 0;
+      z-index: 99990;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, .28);
+      backdrop-filter: blur(5px);
+    }
+    .loading-popup.show { display: grid; }
+    .loading-card {
+      width: min(320px, 100%);
+      padding: 22px 18px 18px;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 8px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 24px 64px rgba(15,23,42,.22);
+      text-align: center;
+    }
+    .runner-stage {
+      position: relative;
+      height: 92px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ecfeff 0%, #f0fdf4 62%, #dcfce7 63%, #bbf7d0 100%);
+    }
+    .runner-track {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 17px;
+      height: 3px;
+      border-radius: 999px;
+      background: repeating-linear-gradient(90deg, rgba(15,118,110,.45) 0 18px, transparent 18px 30px);
+      animation: roadRun .52s linear infinite;
+    }
+    .runner {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      width: 62px;
+      height: 54px;
+      transform: translateX(-50%);
+      animation: runnerBob .44s ease-in-out infinite alternate;
+    }
+    .runner-head {
+      position: absolute;
+      left: 17px;
+      top: 0;
+      width: 32px;
+      height: 30px;
+      border: 3px solid #0f766e;
+      border-radius: 50%;
+      background: #fef3c7;
+    }
+    .runner-head::before,
+    .runner-head::after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      width: 13px;
+      height: 17px;
+      border: 3px solid #0f766e;
+      border-bottom: 0;
+      border-radius: 12px 12px 0 0;
+      background: #ccfbf1;
+    }
+    .runner-head::before { left: -5px; transform: rotate(-18deg); }
+    .runner-head::after { right: -5px; transform: rotate(18deg); }
+    .runner-face {
+      position: absolute;
+      left: 7px;
+      top: 11px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #0f172a;
+      box-shadow: 13px 0 0 #0f172a;
+    }
+    .runner-face::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 8px;
+      width: 9px;
+      height: 5px;
+      border-bottom: 2px solid #0f172a;
+      border-radius: 0 0 9px 9px;
+    }
+    .runner-body {
+      position: absolute;
+      left: 22px;
+      top: 28px;
+      width: 22px;
+      height: 18px;
+      border-radius: 8px;
+      background: #0f766e;
+    }
+    .runner-arm,
+    .runner-leg {
+      position: absolute;
+      height: 5px;
+      border-radius: 999px;
+      background: #0f766e;
+      transform-origin: left center;
+    }
+    .runner-arm.a1 { left: 18px; top: 33px; width: 22px; animation: limbA .38s ease-in-out infinite alternate; }
+    .runner-arm.a2 { left: 39px; top: 34px; width: 22px; animation: limbB .38s ease-in-out infinite alternate; }
+    .runner-leg.l1 { left: 25px; top: 45px; width: 25px; animation: limbB .38s ease-in-out infinite alternate; }
+    .runner-leg.l2 { left: 37px; top: 45px; width: 25px; animation: limbA .38s ease-in-out infinite alternate; }
+    .runner-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      width: 70px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,.13);
+      transform: translateX(-50%);
+      animation: shadowPulse .44s ease-in-out infinite alternate;
+    }
+    .loading-title {
+      margin: 0;
+      color: #0f766e;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .loading-text {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .loading-dots::after {
+      content: "";
+      animation: loadingDots 1.1s steps(4, end) infinite;
+    }
+    @keyframes runnerBob { from { transform: translate(-50%, 0); } to { transform: translate(-50%, -7px); } }
+    @keyframes roadRun { from { background-position-x: 0; } to { background-position-x: -30px; } }
+    @keyframes limbA { from { transform: rotate(32deg); } to { transform: rotate(-36deg); } }
+    @keyframes limbB { from { transform: rotate(-34deg); } to { transform: rotate(34deg); } }
+    @keyframes shadowPulse { from { transform: translateX(-50%) scaleX(.86); opacity: .1; } to { transform: translateX(-50%) scaleX(1.05); opacity: .2; } }
+    @keyframes loadingDots {
+      0% { content: ""; }
+      25% { content: "."; }
+      50% { content: ".."; }
+      75%, 100% { content: "..."; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .runner, .runner-track, .runner-arm, .runner-leg, .runner-shadow, .loading-dots::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="bootGuard" style="position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:18px;background:#eef4f8;color:#16212f;font-family:'Leelawadee UI',Tahoma,sans-serif;">
+    <div style="width:min(460px,100%);background:#fff;border:1px solid #d9e2ec;border-radius:8px;box-shadow:0 18px 48px rgba(21,36,56,.16);overflow:hidden;">
+      <div style="padding:20px;border-bottom:1px solid #d9e2ec;background:#f8fbfd;">
+        <h1 style="margin:0 0 6px;font-size:22px;line-height:1.35;">ระบบข้อมูลหลังคาเรือน ตำบลคำใหญ่</h1>
+        <p style="margin:0;color:#667085;font-size:14px;line-height:1.55;">กำลังเปิดระบบ หากเปิดจากไฟล์โดยตรงแล้วค้าง ให้เปิดผ่าน localhost หรือ Google Apps Script Web app</p>
+      </div>
+      <div style="display:grid;gap:10px;padding:16px;">
+        <button type="button" onclick="location.reload()" style="min-height:44px;border:0;border-radius:8px;background:#0f766e;color:#fff;font-weight:700;">โหลดใหม่</button>
+        <button type="button" onclick="location.href='http://127.0.0.1:4173/'" style="min-height:44px;border:1px solid #d9e2ec;border-radius:8px;background:#e6eef5;color:#16212f;font-weight:700;">เปิดผ่าน localhost</button>
+        <div style="font-size:12px;line-height:1.55;color:#667085;">หมายเหตุ: URL แบบ file:/// อาจถูก browser บล็อกบางความสามารถ ทำให้เห็นเป็นหน้าขาวได้</div>
+      </div>
+    </div>
+  </div>
+  <div id="app" class="app">
+    <section class="login-wrap">
+      <div class="login-panel">
+        <div class="login-head">
+          <h1>ระบบข้อมูลหลังคาเรือน ตำบลคำใหญ่</h1>
+          <p>กำลังเปิดระบบ หากหน้านี้ค้างให้เปิดผ่าน Web app หรือ localhost</p>
+        </div>
+        <div class="form">
+          <button type="button" onclick="location.reload()">โหลดใหม่</button>
+          <p class="subtle">กรณีเปิดจากไฟล์โดยตรง บาง browser อาจบล็อก JavaScript บางส่วน แนะนำเปิดผ่าน Google Apps Script Web app หรือ http://127.0.0.1:4173/</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="toast" class="toast"></div>
+  <div id="loadingPopup" class="loading-popup" aria-live="polite" aria-hidden="true">
+    <div class="loading-card" role="status">
+      <div class="runner-stage" aria-hidden="true">
+        <div class="runner-track"></div>
+        <div class="runner-shadow"></div>
+        <div class="runner">
+          <div class="runner-head"><div class="runner-face"></div></div>
+          <div class="runner-body"></div>
+          <div class="runner-arm a1"></div>
+          <div class="runner-arm a2"></div>
+          <div class="runner-leg l1"></div>
+          <div class="runner-leg l2"></div>
+        </div>
+      </div>
+      <p class="loading-title">กำลังทำงาน<span class="loading-dots"></span></p>
+      <p id="loadingMessage" class="loading-text">กรุณารอสักครู่ ระบบกำลังประมวลผล</p>
+    </div>
+  </div>
+
+  <script>
+    if (location.protocol === "file:") document.body.classList.add("file-mode");
+    window.addEventListener("error", event => {
+      const app = document.getElementById("app");
+      if (app && !app.innerHTML.trim()) {
+        const message = String(event.message || "เกิดข้อผิดพลาดในหน้าเว็บ").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+        app.innerHTML = `<section class="login-wrap"><div class="login-panel"><div class="login-head"><h1>ระบบไม่สามารถเริ่มหน้าเว็บได้</h1><p>${message}</p></div><div class="form"><button onclick="location.reload()">โหลดใหม่</button></div></div></section>`;
+      }
+    });
+    window.addEventListener("unhandledrejection", event => {
+      const app = document.getElementById("app");
+      if (app && !app.innerText.trim()) {
+        app.innerHTML = startupFallback("ระบบเริ่มทำงานไม่สำเร็จ", event.reason && event.reason.message ? event.reason.message : "เกิดข้อผิดพลาดระหว่างโหลดข้อมูล");
+      }
+    });
+
+    function startupFallback(title, detail = "") {
+      const safeTitle = String(title || "ระบบข้อมูลหลังคาเรือน").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+      const safeDetail = String(detail || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+      const localhost = "http://127.0.0.1:4173/";
+      return `<section class="login-wrap"><div class="login-panel"><div class="login-head"><h1>${safeTitle}</h1><p>${safeDetail || "หากเปิดจาก file:// แล้วหน้าค้าง ให้เปิดผ่าน localhost หรือ Google Apps Script Web app"}</p></div><div class="form"><button onclick="location.reload()">โหลดใหม่</button><button class="secondary" onclick="location.href='${localhost}'">เปิดผ่าน localhost</button></div></div></section>`;
+    }
+    function hideBootGuard(delay = 0) {
+      setTimeout(() => {
+        const guard = document.getElementById("bootGuard");
+        const app = document.getElementById("app");
+        if (guard && app && app.innerText.trim()) guard.style.display = "none";
+      }, delay);
+    }
+    document.addEventListener("focusin", event => {
+      if (event.target && event.target.tagName === "SELECT" && window.matchMedia("(max-width: 520px)").matches) {
+        setTimeout(() => event.target.scrollIntoView({ block: "center", behavior: "smooth" }), 40);
+      }
+    });
+
+    const safeStorage = {
+      get(key) {
+        try { return window.localStorage ? localStorage.getItem(key) : ""; } catch (e) { return ""; }
+      },
+      set(key, value) {
+        try { if (window.localStorage) localStorage.setItem(key, value); } catch (e) {}
+      },
+      remove(key) {
+        try { if (window.localStorage) localStorage.removeItem(key); } catch (e) {}
+      }
+    };
+
+    const VILLAGES = {
+      "1": "หมู่ 1 บ้านหัวสนาม", "2": "หมู่ 2 บ้านคำเจริญ", "3": "หมู่ 3 บ้านชัยศรี",
+      "4": "หมู่ 4 บ้านนาดี", "5": "หมู่ 5 บ้านห้วยยาง", "6": "หมู่ 6 บ้านห้วยม่วง",
+      "7": "หมู่ 7 บ้านคำใหญ่", "8": "หมู่ 8 บ้านคำถาวร", "9": "หมู่ 9 บ้านโพธิ์ทอง",
+      "10": "หมู่ 10 บ้านโคกป่ากุง", "11": "หมู่ 11 บ้านคำใหญ่", "12": "หมู่ 12 บ้านคำเจริญ"
+    };
+    const RESIDENCE_TYPES = [
+      "มีชื่อในทะเบียนบ้านและอยู่จริง",
+      "มีชื่อในทะเบียนบ้านแต่ตัวไม่อยู่",
+      "ไม่มีชื่อในทะเบียนบ้านแต่ตัวอยู่จริง",
+      "ย้ายออกนอกเขตแล้ว"
+    ];
+    const AGE_GROUPS = [
+      { key: "early", label: "วัยเด็กปฐมภูมิ" },
+      { key: "school", label: "วัยเรียน" },
+      { key: "teen", label: "วัยรุ่น" },
+      { key: "working", label: "วัยทำงาน" },
+      { key: "elderly", label: "วัยผู้สูงอายุ" }
+    ];
+    const REVIEW_STATUSES = ["รอตรวจสอบ", "ตรวจแล้ว", "ต้องแก้ไข"];
+    const state = {
+      token: safeStorage.get("khamyai_token") || "",
+      user: null,
+      active: "dashboard",
+      houses: [],
+      users: [],
+      logs: [],
+      visits: [],
+      dashboard: emptyDashboard(),
+      selectedHouse: null,
+      people: [],
+      houseSearch: "",
+      houseVillageFilter: "",
+      personSearch: "",
+      personFilter: "all",
+      reviewFilter: "all",
+      reportRows: [],
+      reportLoaded: false,
+      specialReportType: "elderly",
+      installPrompt: null,
+      canInstall: false
+    };
+
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      state.installPrompt = event;
+      state.canInstall = true;
+      if (state.user) renderApp();
+    });
+    window.addEventListener("appinstalled", () => {
+      state.installPrompt = null;
+      state.canInstall = false;
+      toast("ติดตั้งแอพแล้ว");
+      if (state.user) renderApp();
+    });
+
+    let loadingCount = 0;
+    const silentApiCalls = new Set(["trackVisit"]);
+    const loadingMessages = {
+      login: "กำลังตรวจสอบชื่อผู้ใช้และรหัสผ่าน",
+      registerUser: "กำลังส่งคำขอสมัครใช้งานให้เจ้าหน้าที่",
+      getBootstrap: "กำลังโหลดข้อมูลล่าสุด",
+      peopleForHouse: "กำลังโหลดรายชื่อประชาชนในบ้าน",
+      saveHouse: "กำลังบันทึกบ้านเลขที่",
+      deleteHouse: "กำลังลบบ้านเลขที่และข้อมูลที่เกี่ยวข้อง",
+      savePerson: "กำลังบันทึกข้อมูลประชาชน",
+      deletePerson: "กำลังลบข้อมูลประชาชน",
+      updatePersonReview: "กำลังบันทึกสถานะตรวจสอบข้อมูล",
+      updateUserStatus: "กำลังอัปเดตสิทธิ์ผู้ใช้งาน",
+      importDmUsersFromXlsx: "กำลังนำเข้าผู้ใช้งานจากไฟล์ DM",
+      changePassword: "กำลังเปลี่ยนรหัสผ่าน",
+      getReportRows: "กำลังเตรียมข้อมูลรายงาน",
+      logout: "กำลังออกจากระบบ"
+    };
+
+    const api = (name, ...args) => {
+      const silent = silentApiCalls.has(name);
+      if (!silent) showLoading(loadingMessages[name] || "กรุณารอสักครู่ ระบบกำลังประมวลผล");
+      return new Promise((resolve, reject) => {
+        if (window.google && google.script && google.script.run) {
+          google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[name](...args);
+        } else {
+          setTimeout(() => mockApi(name, ...args).then(resolve).catch(reject), 520);
+        }
+      }).finally(() => {
+        if (!silent) hideLoading();
+      });
+    };
+
+    function emptyDashboard() {
+      const byVillage = Object.keys(VILLAGES).map(no => ({ villageNo: no, villageName: VILLAGES[no], total: 0, male: 0, female: 0, early: 0, school: 0, teen: 0, working: 0, elderly: 0, residence: emptyResidenceCounts() }));
+      return {
+        totals: { villages: 12, houses: 0, people: 0, male: 0, female: 0, usersToday: 0 },
+        byVillage,
+        residenceOverall: emptyResidenceCounts(),
+        residenceByVillage: byVillage.map(v => ({ villageNo: v.villageNo, villageName: v.villageName, total: 0, residence: emptyResidenceCounts() })),
+        residenceByAgeGroup: AGE_GROUPS.map(g => ({ ...g, total: 0, residence: emptyResidenceCounts() }))
+      };
+    }
+
+    function emptyResidenceCounts() {
+      return RESIDENCE_TYPES.map(type => ({ type, count: 0 }));
+    }
+
+    function boot() {
+      if (!state.token) return renderLogin();
+      api("getBootstrap", state.token).then(data => {
+        state.user = data.user;
+        state.dashboard = data.dashboard;
+        state.houses = data.houses || [];
+        state.users = data.users || [];
+        state.logs = data.logs || [];
+        state.visits = data.visits || [];
+        if (state.user.role === "vhv") state.active = "houses";
+        renderApp();
+      }).catch(() => {
+        safeStorage.remove("khamyai_token");
+        state.token = "";
+        renderLogin();
+      });
+    }
+
+    function renderLogin(tab = "login") {
+      document.getElementById("app").innerHTML = `
+        <section class="login-wrap">
+          <div class="login-panel">
+            <div class="login-head">
+              <h1>ระบบข้อมูลหลังคาเรือน ตำบลคำใหญ่</h1>
+              <p>สำหรับ อสม. และเจ้าหน้าที่ รพ.สต.บ้านคำใหญ่</p>
+            </div>
+            <div class="tabs">
+              <button class="${tab === "login" ? "active" : ""}" onclick="renderLogin('login')">เข้าสู่ระบบ</button>
+              <button class="${tab === "register" ? "active" : ""}" onclick="renderLogin('register')">สมัครใช้งาน</button>
+            </div>
+            ${tab === "login" ? loginForm() : registerForm()}
+          </div>
+        </section>`;
+      hideBootGuard(location.protocol === "file:" ? 900 : 0);
+    }
+
+    function loginForm() {
+      return `<form class="form" onsubmit="handleLogin(event)">
+        <label>ชื่อผู้ใช้<input name="username" autocomplete="username" required></label>
+        <label>รหัสผ่าน<input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">เข้าสู่ระบบ</button>
+        <p class="subtle">บัญชีเริ่มต้นหลังติดตั้ง: admin / 123456</p>
+      </form>`;
+    }
+
+    function registerForm() {
+      return `<form class="form" onsubmit="handleRegister(event)">
+        <div class="register-guide">
+          <div class="guide-title"><span>อสม.</span><strong>ตัวอย่างการสมัครใช้งาน</strong></div>
+          <div class="sample-grid">
+            <div class="sample-box"><span>ชื่อ-สกุล</span><strong>นางสมใจ ใจดี</strong></div>
+            <div class="sample-box"><span>เบอร์โทร</span><strong>0812345678</strong></div>
+            <div class="sample-box"><span>หมู่บ้านที่รับผิดชอบ</span><strong>หมู่ 7 บ้านคำใหญ่</strong></div>
+            <div class="sample-box"><span>ชื่อผู้ใช้</span><strong>somjai07</strong></div>
+          </div>
+          <ol class="guide-steps">
+            <li>เลือกประเภทผู้ใช้เป็น อสม. และเลือกหมู่บ้านที่ตนเองรับผิดชอบ</li>
+            <li>ตั้งชื่อผู้ใช้เป็นภาษาอังกฤษหรือตัวเลข เพื่อให้จำและพิมพ์ง่ายบนมือถือ</li>
+            <li>หลังส่งคำขอ เจ้าหน้าที่ รพ.สต. จะตรวจสอบและอนุมัติบัญชีก่อนเข้าใช้งาน</li>
+          </ol>
+          <p class="guide-note">หากสมัครแล้วเข้าไม่ได้ทันที ให้ติดต่อเจ้าหน้าที่ รพ.สต.บ้านคำใหญ่ เพื่อเปิดสิทธิ์การใช้งาน</p>
+        </div>
+        <div class="grid two">
+          <label>คำนำหน้า<input name="prefix" placeholder="นาย/นาง/นางสาว"></label>
+          <label>เบอร์โทร<input name="phone" inputmode="tel"></label>
+        </div>
+        <div class="grid two">
+          <label>ชื่อ<input name="firstName" required></label>
+          <label>นามสกุล<input name="lastName" required></label>
+        </div>
+        ${villageChoiceField("villageNo", "หมู่บ้านที่รับผิดชอบ", "", true)}
+        ${choiceField("role", "ประเภทผู้ใช้", [{ value: "vhv", label: "อสม." }, { value: "officer", label: "เจ้าหน้าที่ รพ.สต." }], "vhv", true)}
+        <label>ชื่อผู้ใช้<input name="username" autocomplete="username" required></label>
+        <label>รหัสผ่าน<input name="password" type="password" autocomplete="new-password" required></label>
+        <button type="submit">ส่งคำขอสมัคร</button>
+      </form>`;
+    }
+
+    function renderApp() {
+      const canManage = ["admin", "officer"].includes(state.user.role);
+      if (state.user.role === "vhv" && !["houses", "manual"].includes(state.active)) state.active = "houses";
+      document.getElementById("app").innerHTML = `
+        <section class="shell">
+          <header class="topbar">
+            <div class="brand"><div class="mark">คญ</div><div><strong>ข้อมูลหลังคาเรือน</strong><span>${state.user.displayName} · ${roleText(state.user.role)}</span></div></div>
+            <div class="top-actions">
+              <button class="top-action" title="แก้ไขรายละเอียดผู้ใช้และเปลี่ยนแปลงรหัสผ่าน" onclick="openProfile()"><span class="top-action-icon">⚙</span><span class="top-action-text">โปรไฟล์ / เปลี่ยนรหัสผ่าน</span></button>
+              <button class="top-action logout" title="ออกจากระบบ" onclick="handleLogout()"><span class="top-action-icon">↪</span><span class="top-action-text">ออกจากระบบ</span></button>
+            </div>
+          </header>
+          <main id="view"></main>
+          <nav class="bottom-nav" style="grid-template-columns: repeat(${canManage ? 6 : 2}, 1fr)">
+            ${canManage ? navButton("dashboard", "▦", "สรุป") : ""}
+            ${navButton("houses", "⌂", "บ้าน")}
+            ${navButton("manual", "?", "คู่มือ")}
+            ${canManage ? navButton("reports", "⇩", "รายงาน") : ""}
+            ${canManage ? navButton("users", "◉", "ผู้ใช้") : ""}
+            ${canManage ? navButton("logs", "≡", "Logger") : ""}
+          </nav>
+        </section>
+        <div class="copyright">copyright งานสารสนเทศ โรงพยาบาลส่งเสริมสุขภาพตำบลบ้านคำใหญ่</div>
+        <div id="modal" class="modal"></div>`;
+      renderView();
+      hideBootGuard(location.protocol === "file:" ? 900 : 0);
+    }
+
+    function navButton(key, icon, text) {
+      return `<button class="nav-btn ${state.active === key ? "active" : ""}" onclick="go('${key}')"><b>${icon}</b><span>${text}</span></button>`;
+    }
+
+    function go(key) {
+      if (state.user && state.user.role === "vhv" && !["houses", "manual"].includes(key)) {
+        state.active = "houses";
+        renderApp();
+        return;
+      }
+      state.active = key;
+      renderApp();
+      api("trackVisit", state.token, key, navigator.userAgent).catch(() => {});
+      if (key === "reports") loadReportRows();
+    }
+
+    function renderView() {
+      const view = document.getElementById("view");
+      if (state.active === "dashboard") view.innerHTML = dashboardView();
+      if (state.active === "houses") view.innerHTML = housesView();
+      if (state.active === "manual") view.innerHTML = manualView();
+      if (state.active === "reports") view.innerHTML = reportsView();
+      if (state.active === "users") view.innerHTML = usersView();
+      if (state.active === "logs") view.innerHTML = logsView();
+    }
+
+    function manualView() {
+      const html = manualStandaloneHtml();
+      return `
+        <div class="section-title">
+          <div><h2>คู่มือการใช้งาน</h2><div class="subtle">เปิดอ่านขั้นตอนการบันทึกบ้านและประชาชนสำหรับ อสม.</div></div>
+          <button onclick="openManualFile()">เปิดคู่มือเต็มหน้า</button>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><strong>คู่มือการใช้งานสำหรับ อสม.</strong><span class="badge">HTML</span></div>
+          <div class="panel-body">
+            <div class="quick-grid">
+              <div class="quick-card"><div><b>อ่านในหน้านี้</b><span>เลื่อนอ่านคู่มือด้านล่างได้ทันที</span></div><button onclick="document.getElementById('manualFrame')?.scrollIntoView({behavior:'smooth'})">อ่าน</button></div>
+              <div class="quick-card"><div><b>เปิดแยก</b><span>เหมาะสำหรับอ่านเต็มหน้าหรือสั่งพิมพ์</span></div><button class="secondary" onclick="openManualFile()">เปิด</button></div>
+            </div>
+            <iframe id="manualFrame" class="manual-frame" srcdoc="${escapeAttr(html)}" title="คู่มือการใช้งานสำหรับ อสม."></iframe>
+            <p class="subtle">หากคู่มือไม่แสดงในกรอบนี้ ให้กดปุ่ม เปิดคู่มือเต็มหน้า</p>
+          </div>
+        </div>`;
+    }
+
+    function manualUrl() {
+      return encodeURI("คู่มือการใช้งานสำหรับ อสม.html");
+    }
+
+    function openManualFile() {
+      const blob = new Blob([manualStandaloneHtml()], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const win = window.open(url, "_blank");
+      if (!win) {
+        showError(new Error("เบราว์เซอร์บล็อกการเปิดหน้าใหม่ กรุณาอนุญาต popup แล้วลองอีกครั้ง"));
+        URL.revokeObjectURL(url);
+        return;
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+
+    function manualStandaloneHtml() {
+      return `<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>คู่มือการใช้งานสำหรับ อสม.</title>
+  <style>
+    :root { --ink:#172033; --muted:#64748b; --brand:#0f766e; --line:#d9e2ec; --soft:#f5f8fb; font-family:"Leelawadee UI","Sarabun","Noto Sans Thai","Segoe UI",Tahoma,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#eef4f8; color:var(--ink); font-size:16px; line-height:1.75; }
+    main { max-width:920px; margin:0 auto; padding:14px; }
+    .cover { padding:24px; border-radius:8px; background:linear-gradient(135deg,#0f766e,#2563eb); color:#fff; }
+    h1 { margin:0 0 8px; font-size:clamp(24px,5vw,38px); line-height:1.3; }
+    h2 { margin:0 0 10px; color:var(--brand); font-size:23px; line-height:1.35; }
+    h3 { margin:16px 0 8px; font-size:18px; }
+    p { margin:0 0 10px; }
+    ol, ul { margin:8px 0 0; padding-left:26px; }
+    li { margin:5px 0; }
+    code { padding:2px 6px; border-radius:6px; background:#eef2f7; font-family:inherit; font-weight:700; }
+    .bar { position:sticky; top:0; display:flex; gap:10px; justify-content:space-between; align-items:center; margin:12px 0; padding:10px; border:1px solid var(--line); border-radius:8px; background:rgba(255,255,255,.96); }
+    button { min-height:42px; border:0; border-radius:8px; padding:9px 14px; background:var(--brand); color:#fff; font:inherit; font-weight:700; }
+    .card { margin:12px 0; padding:18px; border:1px solid var(--line); border-radius:8px; background:#fff; box-shadow:0 10px 26px rgba(21,36,56,.07); }
+    .lead { padding:12px; border-left:5px solid var(--brand); border-radius:8px; background:#e5f4f1; }
+    .note { padding:12px; border-radius:8px; background:#fff7ed; color:#9a3412; font-weight:700; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .mini { padding:12px; border:1px solid #cfe8e4; border-radius:8px; background:#fbfefd; }
+    .mini strong { display:block; color:var(--brand); }
+    footer { padding:16px; text-align:center; color:var(--muted); font-size:14px; }
+    @media (max-width:620px) { main{padding:10px;} .cover,.card{padding:15px;} .bar{position:static; align-items:stretch; flex-direction:column;} button{width:100%;} .grid{grid-template-columns:1fr;} }
+    @media print { body{background:#fff;} .bar{display:none;} .card,.cover{box-shadow:none; break-inside:avoid;} .cover{background:#fff; color:var(--ink); border:2px solid var(--brand);} }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="cover">
+      <h1>คู่มือการใช้งานระบบบันทึกข้อมูลหลังคาเรือนสำหรับ อสม.</h1>
+      <p>ตำบลคำใหญ่ | งานสารสนเทศ โรงพยาบาลส่งเสริมสุขภาพตำบลบ้านคำใหญ่</p>
+    </section>
+    <div class="bar"><strong>คู่มือฉบับอ่านง่ายสำหรับมือถือ</strong><button onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button></div>
+
+    <section class="card">
+      <h2>1. แอพนี้ใช้ทำอะไร</h2>
+      <p class="lead">ระบบนี้จัดทำขึ้นเพื่อให้ อสม. บันทึกข้อมูลหลังคาเรือนและประชาชนในเขตรับผิดชอบผ่านโทรศัพท์มือถือได้สะดวก รวดเร็ว และเป็นปัจจุบัน</p>
+      <p>ข้อมูลที่บันทึกช่วยให้ รพ.สต. เห็นภาพรวมของประชาชน เช่น จำนวนประชากร ผู้สูงอายุ ผู้พิการ ผู้มีโรคประจำตัว และประเภทการอยู่อาศัย</p>
+    </section>
+
+    <section class="card">
+      <h2>2. ประโยชน์และความสำคัญ</h2>
+      <div class="grid">
+        <div class="mini"><strong>ลดงานเอกสาร</strong>ลดการจดซ้ำและลดโอกาสข้อมูลหาย</div>
+        <div class="mini"><strong>บันทึกได้ทันที</strong>ใช้มือถือบันทึกข้อมูลภาคสนามได้เลย</div>
+        <div class="mini"><strong>ข้อมูลเป็นระบบ</strong>แยกตามบ้านเลขที่ หมู่บ้าน และผู้บันทึก</div>
+        <div class="mini"><strong>ดูแลสุขภาพได้ตรงจุด</strong>ค้นหากลุ่มเป้าหมายสำคัญได้รวดเร็ว</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. การเข้าสู่ระบบ</h2>
+      <ol>
+        <li>เปิดลิงก์เว็บแอพที่เจ้าหน้าที่ รพ.สต. แจ้งให้</li>
+        <li>กรอกชื่อผู้ใช้</li>
+        <li>กรอกรหัสผ่าน</li>
+        <li>กดปุ่ม <code>เข้าสู่ระบบ</code></li>
+      </ol>
+      <p class="note">หากเข้าสู่ระบบไม่ได้ ให้ตรวจสอบชื่อผู้ใช้และรหัสผ่าน หรือแจ้งเจ้าหน้าที่ รพ.สต.บ้านคำใหญ่</p>
+    </section>
+
+    <section class="card">
+      <h2>4. การสมัครใช้งานสำหรับ อสม.</h2>
+      <ol>
+        <li>เปิดหน้าเว็บแอพ</li>
+        <li>กดแท็บ <code>สมัครใช้งาน</code></li>
+        <li>กรอกคำนำหน้า ชื่อ นามสกุล และเบอร์โทร</li>
+        <li>เลือกหมู่บ้านที่ตนเองรับผิดชอบ</li>
+        <li>เลือกประเภทผู้ใช้เป็น <code>อสม.</code></li>
+        <li>ตั้งชื่อผู้ใช้ เช่น <code>somjai07</code></li>
+        <li>ตั้งรหัสผ่าน แล้วกด <code>ส่งคำขอสมัคร</code></li>
+      </ol>
+      <p class="lead">กรณีที่เคยสมัครใช้งานแอพบริหารจัดการโรคเบาหวานแล้ว สามารถใช้ <code>username</code> เดิมเข้าใช้งานระบบนี้ได้เลย</p>
+      <p>รหัสผ่านเข้าใช้งานเบื้องต้นคือ <code>123456</code> เมื่อเข้าใช้งานได้แล้วควรเปลี่ยนเป็นรหัสผ่านใหม่ทันที</p>
+      <p class="note">ควรจดรหัสผ่านใหม่ไว้ในที่ปลอดภัย และไม่ควรบอกรหัสผ่านให้ผู้อื่นทราบ</p>
+    </section>
+
+    <section class="card">
+      <h2>5. การบันทึกบ้านเลขที่</h2>
+      <p class="lead">ก่อนบันทึกประชาชน ต้องสร้างบ้านเลขที่ก่อนทุกครั้ง</p>
+      <ol>
+        <li>กด <code>เพิ่มบ้านเลขที่</code></li>
+        <li>กรอกบ้านเลขที่ เช่น <code>12/3</code></li>
+        <li>เลือกหมู่บ้าน</li>
+        <li>กรอกรายละเอียดที่อยู่เพิ่มเติม ถ้ามี</li>
+        <li>ถ้าต้องการบันทึกพิกัด ให้กด <code>ดึงพิกัดปัจจุบัน</code></li>
+        <li>กด <code>บันทึกบ้านเลขที่</code></li>
+      </ol>
+      <p class="note">ระบบป้องกันบ้านเลขที่ซ้ำในหมู่บ้านเดียวกัน</p>
+    </section>
+
+    <section class="card">
+      <h2>6. การเพิ่มประชาชนในบ้าน</h2>
+      <ol>
+        <li>ไปที่รายการบ้าน</li>
+        <li>กดปุ่ม <code>ประชาชน</code> หรือเปิดบ้านเลขที่ที่ต้องการ</li>
+        <li>กด <code>เพิ่มประชาชน</code></li>
+        <li>กรอกข้อมูลประชาชนให้ครบถ้วน</li>
+        <li>ระบบจะคำนวณอายุให้อัตโนมัติ</li>
+        <li>กด <code>บันทึกประชาชน</code></li>
+      </ol>
+      <h3>ข้อมูลที่ควรกรอก</h3>
+      <ul>
+        <li>เลขบัตรประชาชน 13 หลัก ถ้ามี</li>
+        <li>คำนำหน้า ชื่อ นามสกุล เพศ</li>
+        <li>วันเกิด เดือนเกิด ปีเกิด พ.ศ.</li>
+        <li>โรคประจำตัว และสถานะพิการ</li>
+        <li>ประเภทการอยู่อาศัย และวันที่ปรับปรุงข้อมูล</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>7. ผู้สูงอายุและประเภทการอยู่อาศัย</h2>
+      <p>หากอายุ 60 ปีขึ้นไป ให้เลือกประเภทผู้สูงอายุ</p>
+      <ol>
+        <li><code>ติดสังคม</code> ช่วยเหลือตนเองและร่วมกิจกรรมได้</li>
+        <li><code>ติดบ้าน</code> ออกนอกบ้านลำบาก ต้องมีคนช่วยเหลือบางส่วน</li>
+        <li><code>ติดเตียง</code> อยู่บนเตียงเป็นหลัก ช่วยเหลือตนเองได้น้อยหรือไม่ได้</li>
+      </ol>
+      <h3>ประเภทการอยู่อาศัย</h3>
+      <ol>
+        <li>มีชื่อในทะเบียนบ้านและอยู่จริง</li>
+        <li>มีชื่อในทะเบียนบ้านแต่ตัวไม่อยู่</li>
+        <li>ไม่มีชื่อในทะเบียนบ้านแต่ตัวอยู่จริง</li>
+        <li>ย้ายออกนอกเขตแล้ว</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>8. ค้นหา แก้ไข ลบ และพิกัดบ้าน</h2>
+      <ul>
+        <li>ค้นบ้านเลขที่หรือชื่อประชาชนได้</li>
+        <li>กรองผู้สูงอายุ ผู้พิการ ผู้มีโรคประจำตัว ติดบ้าน หรือติดเตียงได้</li>
+        <li>แก้ไขหรือลบข้อมูลประชาชนได้จากบ้านเลขที่นั้น</li>
+        <li>บันทึกพิกัดบ้านได้ด้วยปุ่ม <code>ดึงพิกัดปัจจุบัน</code></li>
+      </ul>
+      <p class="note">ก่อนลบบ้านหรือประชาชน ควรตรวจสอบให้แน่ใจทุกครั้ง</p>
+    </section>
+
+    <section class="card">
+      <h2>9. สรุปขั้นตอนสั้น</h2>
+      <ol>
+        <li>เข้าสู่ระบบ</li>
+        <li>เพิ่มบ้านเลขที่</li>
+        <li>เปิดบ้านเลขที่</li>
+        <li>เพิ่มประชาชนในบ้าน</li>
+        <li>ตรวจสอบข้อมูล</li>
+        <li>แก้ไขเมื่อข้อมูลเปลี่ยนแปลง</li>
+        <li>บันทึกข้อมูลให้เป็นปัจจุบันอยู่เสมอ</li>
+      </ol>
+      <p class="lead">ข้อมูลที่ อสม. บันทึกคือฐานสำคัญในการดูแลสุขภาพประชาชนในพื้นที่ ช่วยให้ รพ.สต. วางแผนบริการ ค้นหากลุ่มเสี่ยง และติดตามประชาชนที่ต้องได้รับการดูแลเป็นพิเศษได้แม่นยำขึ้น</p>
+    </section>
+    <footer>copyright งานสารสนเทศ โรงพยาบาลส่งเสริมสุขภาพตำบลบ้านคำใหญ่</footer>
+  </main>
+</body>
+</html>`;
+    }
+
+    function loadReportRows() {
+      api("getReportRows", state.token).then(res => {
+        state.reportRows = res.rows || [];
+        state.reportLoaded = true;
+        if (res.dashboard) state.dashboard = res.dashboard;
+        if (state.active === "reports") renderView();
+      }).catch(showError);
+    }
+
+    function dashboardView() {
+      const t = state.dashboard.totals;
+      return `
+        <section class="hero">
+          <div>
+            <div class="subtle">ระบบข้อมูลสุขภาพชุมชน ตำบลคำใหญ่</div>
+            <h2>Dashboard ภาพรวมหลังคาเรือน</h2>
+            <div class="subtle">ติดตามจำนวนประชากร เพศ และกลุ่มวัยรายหมู่บ้านแบบพร้อมใช้งานภาคสนาม</div>
+            <div class="hero-actions">
+              <button class="primary-light" onclick="go('houses')">+ เพิ่มบ้านเลขที่</button>
+              <button onclick="go('reports')">ออกรายงาน</button>
+              <button onclick="refresh()">รีเฟรช</button>
+              ${installButton()}
+            </div>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric"><span>หมู่บ้าน</span><strong>${num(t.villages || 12)}</strong></div>
+            <div class="hero-metric"><span>หลังคาเรือน</span><strong>${num(t.houses)}</strong></div>
+            <div class="hero-metric"><span>ประชากร</span><strong>${num(t.people)}</strong></div>
+          </div>
+        </section>
+        <div class="section-title"><div><h2>ตัวชี้วัดสำคัญ</h2><div class="subtle">สรุปข้อมูลล่าสุดตามสิทธิ์การมองเห็น</div></div><div class="actions"><button class="ghost" onclick="openVillagePopup()">Popup รายหมู่บ้าน</button></div></div>
+        <div class="cards">
+          ${statCard("หลังคาเรือน", t.houses, "green", "⌂", "บ้านที่บันทึกในระบบ")}
+          ${statCard("ประชากรทั้งหมด", t.people, "blue", "◉", "รวมทุกกลุ่มวัย")}
+          ${statCard("เพศชาย", t.male, "amber", "♂", percent(t.male, t.people))}
+          ${statCard("เพศหญิง", t.female, "rose", "♀", percent(t.female, t.people))}
+          ${statCard("เข้าใช้งานวันนี้", t.usersToday, "", "↗", "จำนวน visit วันนี้")}
+        </div>
+        <div class="quick-grid">
+          <div class="quick-card"><div><b>บันทึกบ้านใหม่</b><span>เริ่มจากบ้านเลขที่ก่อนเพิ่มประชาชน</span></div><button onclick="openHouseForm()">+</button></div>
+          <div class="quick-card"><div><b>ส่งออกข้อมูล</b><span>Excel และ PDF ตามสิทธิ์ผู้ใช้</span></div><button onclick="go('reports')">⇩</button></div>
+          <div class="quick-card"><div><b>ตรวจหมู่บ้าน</b><span>ดูการกระจายประชากรสูงสุด</span></div><button onclick="openVillagePopup()">▦</button></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><strong>หมู่บ้านที่มีประชากรมากสุด</strong><span class="badge">Top 5</span></div>
+          <div class="panel-body">${topVillageBars()}</div>
+        </div>
+        ${houseMapDashboard()}
+        ${residenceAnalysisView()}
+        <div class="panel">
+          <div class="panel-head"><strong>สรุปประชากรรายหมู่บ้าน</strong><button class="secondary" onclick="openVillagePopup()">ดูแบบ Popup</button></div>
+          <div class="table-wrap">${villageTable()}</div>
+        </div>`;
+    }
+
+    function statCard(label, value, tone, icon, note) {
+      return `<div class="stat ${tone}"><span>${label}</span><strong>${num(value)}</strong><div class="stat-icon">${icon}</div><small>${note}</small></div>`;
+    }
+
+    function installButton() {
+      if (isStandalone()) return "";
+      return `<button onclick="installApp()">ติดตั้งแอพ</button>`;
+    }
+
+    function topVillageBars() {
+      const rows = [...state.dashboard.byVillage].sort((a, b) => b.total - a.total).slice(0, 5);
+      const max = Math.max(1, ...rows.map(r => Number(r.total) || 0));
+      if (!rows.some(r => Number(r.total) > 0)) return `<div class="empty-state"><div><strong>ยังไม่มีข้อมูลประชากร</strong><span>เมื่อ อสม. เริ่มบันทึกข้อมูล ระบบจะแสดงกราฟอัตโนมัติ</span></div></div>`;
+      return `<div class="bar-list">${rows.map(r => `<div class="bar-row"><b>${r.villageName}</b><div class="bar-track"><span class="bar-fill" style="width:${Math.max(3, (r.total / max) * 100)}%"></span></div><span class="badge">${num(r.total)} คน</span></div>`).join("")}</div>`;
+    }
+
+    function residenceAnalysisView() {
+      const dashboard = normalizeDashboardAnalytics();
+      return `<div class="section-title"><div><h2>วิเคราะห์ประเภทการอยู่อาศัย</h2><div class="subtle">แยกตามภาพรวมตำบล รายหมู่บ้าน และรายกลุ่มวัย</div></div></div>
+        <div class="analysis-grid">
+          <div class="analysis-card">
+            <h3>ภาพรวมตำบลคำใหญ่</h3>
+            ${residenceBars(dashboard.residenceOverall, state.dashboard.totals.people)}
+          </div>
+          <div class="analysis-card">
+            <h3>แยกรายกลุ่มวัย</h3>
+            ${residenceByAgeGroup(dashboard.residenceByAgeGroup)}
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><strong>ประเภทการอยู่อาศัยรายหมู่บ้าน</strong><span class="badge">${num(state.dashboard.totals.people)} คน</span></div>
+          <div class="panel-body">${residenceByVillage(dashboard.residenceByVillage)}</div>
+        </div>`;
+    }
+
+    function houseMapDashboard() {
+      const withCoords = state.houses.filter(hasCoords);
+      const withoutCoords = state.houses.length - withCoords.length;
+      const rows = withCoords.slice(0, 12);
+      return `<div class="panel">
+        <div class="panel-head"><strong>แผนที่/พิกัดบ้าน</strong><span class="badge">${num(withCoords.length)} มีพิกัด · ${num(withoutCoords)} ยังไม่มี</span></div>
+        <div class="panel-body">
+          ${rows.length ? `<div class="map-list">${rows.map(mapHouseRow).join("")}</div>` : `<div class="empty-state"><div><strong>ยังไม่มีบ้านที่บันทึกพิกัด</strong><span>เปิดหน้าแก้ไขบ้านแล้วกดดึงพิกัดปัจจุบัน</span></div></div>`}
+        </div>
+      </div>`;
+    }
+
+    function mapHouseRow(h) {
+      return `<div class="map-row">
+        <div><strong>บ้านเลขที่ ${escapeHtml(h.houseNo)}</strong><div class="subtle">${VILLAGES[h.villageNo] || ""} · ${escapeHtml(coordText(h))}</div></div>
+        <div class="actions"><button class="secondary" onclick='openMapsForHouseId("${h.id}")'>เปิด Google Maps</button></div>
+      </div>`;
+    }
+
+    function normalizeDashboardAnalytics() {
+      const d = state.dashboard || emptyDashboard();
+      const byVillage = d.residenceByVillage || (d.byVillage || []).map(v => ({ villageNo: v.villageNo, villageName: v.villageName, total: v.total || 0, residence: v.residence || emptyResidenceCounts() }));
+      return {
+        residenceOverall: d.residenceOverall || emptyResidenceCounts(),
+        residenceByVillage: byVillage,
+        residenceByAgeGroup: d.residenceByAgeGroup || AGE_GROUPS.map(g => ({ ...g, total: 0, residence: emptyResidenceCounts() }))
+      };
+    }
+
+    function residenceBars(rows, total) {
+      const max = Math.max(1, ...rows.map(r => Number(r.count) || 0));
+      if (!Number(total || 0)) return `<div class="empty-state"><div><strong>ยังไม่มีข้อมูล</strong><span>เมื่อบันทึกประเภทการอยู่อาศัยแล้ว ระบบจะแสดงกราฟอัตโนมัติ</span></div></div>`;
+      return `<div class="stack-bars">${rows.map((r, index) => {
+        const count = Number(r.count) || 0;
+        return `<div class="stack-row"><span class="stack-row-label">${escapeHtml(r.type)}</span><b>${num(count)} (${percentNumber(count, total)}%)</b><div class="stack-track"><span class="stack-fill tone-${(index % 4) + 1}" style="width:${Math.max(count ? 4 : 0, (count / max) * 100)}%"></span></div></div>`;
+      }).join("")}</div>`;
+    }
+
+    function residenceByAgeGroup(rows) {
+      if (!rows.some(r => Number(r.total) > 0)) return `<div class="empty-state"><div><strong>ยังไม่มีข้อมูลกลุ่มวัย</strong><span>ระบบจะวิเคราะห์อัตโนมัติจากอายุประชาชน</span></div></div>`;
+      return `<div class="matrix">${rows.map(row => `<div class="matrix-row"><div class="matrix-head"><strong>${row.label}</strong><span class="badge">${num(row.total)} คน</span></div>${residenceBars(row.residence, row.total)}</div>`).join("")}</div>`;
+    }
+
+    function residenceByVillage(rows) {
+      if (!rows.some(r => Number(r.total) > 0)) return `<div class="empty-state"><div><strong>ยังไม่มีข้อมูลรายหมู่บ้าน</strong><span>เริ่มบันทึกประชาชนเพื่อดูสัดส่วนการอยู่อาศัย</span></div></div>`;
+      return `<div class="matrix">${rows.map(row => `<div class="matrix-row"><div class="matrix-head"><strong>${row.villageName}</strong><span class="badge">${num(row.total)} คน</span></div>${residenceBars(row.residence, row.total)}</div>`).join("")}</div>`;
+    }
+
+    function villageTable() {
+      return `<div class="desktop-table"><table><thead><tr><th>หมู่บ้าน</th><th>ทั้งหมด</th><th>ชาย</th><th>หญิง</th><th>ปฐมภูมิ 0-5</th><th>วัยเรียน 6-12</th><th>วัยรุ่น 13-19</th><th>วัยทำงาน 20-59</th><th>ผู้สูงอายุ 60+</th></tr></thead><tbody>
+        ${state.dashboard.byVillage.map(v => `<tr><td>${v.villageName}</td><td><b>${v.total}</b></td><td>${v.male}</td><td>${v.female}</td><td>${v.early}</td><td>${v.school}</td><td>${v.teen}</td><td>${v.working}</td><td>${v.elderly}</td></tr>`).join("")}
+      </tbody></table></div>${mobileVillageList()}`;
+    }
+
+    function mobileVillageList() {
+      return `<div class="mobile-village-list">${state.dashboard.byVillage.map(v => `
+        <article class="village-card">
+          <div class="village-card-head"><strong>${v.villageName}</strong><span class="badge">${num(v.total)} คน</span></div>
+          <div class="mini-stats">
+            <span>ชาย <b>${num(v.male)}</b></span>
+            <span>หญิง <b>${num(v.female)}</b></span>
+            <span>ปฐมภูมิ <b>${num(v.early)}</b></span>
+            <span>วัยเรียน <b>${num(v.school)}</b></span>
+            <span>วัยรุ่น <b>${num(v.teen)}</b></span>
+            <span>ทำงาน <b>${num(v.working)}</b></span>
+            <span>สูงอายุ <b>${num(v.elderly)}</b></span>
+          </div>
+        </article>`).join("")}</div>`;
+    }
+
+    function housesView() {
+      const houses = filteredHouses();
+      return `
+        <div class="section-title"><div><h2>บ้านเลขที่</h2><div class="subtle">สร้างบ้านก่อน แล้วจึงเพิ่มประชาชนในบ้านนั้น</div></div><button onclick="openHouseForm()">+ เพิ่มบ้าน</button></div>
+        ${houseFilters()}
+        <div class="list cards-list">
+          ${houses.length ? houses.map(houseCard).join("") : `<div class="panel"><div class="empty-state"><div><strong>ไม่พบข้อมูลบ้านเลขที่</strong><span>ลองเปลี่ยนคำค้นหาหรือตัวกรอง</span></div></div></div>`}
+        </div>`;
+    }
+
+    function houseFilters() {
+      const canManage = ["admin", "officer"].includes(state.user.role);
+      return `<div class="toolbar">
+        <div class="toolbar-row">
+          <label>ค้นหาบ้าน/หมายเหตุ/ผู้บันทึก<input value="${escapeAttr(state.houseSearch)}" placeholder="เช่น 12/3, คำใหญ่, ชื่อ อสม." oninput="state.houseSearch=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault(); renderView();}"></label>
+          ${canManage ? `<label>หมู่บ้าน<select onchange="setHouseVillageFilter(this.value)"><option value="">ทุกหมู่บ้าน</option>${Object.entries(VILLAGES).map(([no, name]) => `<option value="${no}" ${String(state.houseVillageFilter) === no ? "selected" : ""}>${name}</option>`).join("")}</select></label>` : ""}
+          <div class="actions"><button onclick="renderView()">ค้นหา</button><button class="secondary" onclick="clearHouseFilters()">ล้างตัวกรอง</button></div>
+        </div>
+        <div class="subtle">แสดง ${num(filteredHouses().length)} จาก ${num(state.houses.length)} บ้าน</div>
+      </div>`;
+    }
+
+    function filteredHouses() {
+      const q = normalizeText(state.houseSearch);
+      return state.houses.filter(h => {
+        const matchesText = !q || normalizeText([h.houseNo, VILLAGES[h.villageNo], h.addressNote, h.createdByName].join(" ")).includes(q);
+        const matchesVillage = !state.houseVillageFilter || String(h.villageNo) === String(state.houseVillageFilter);
+        return matchesText && matchesVillage;
+      });
+    }
+
+    function setHouseSearch(value) {
+      state.houseSearch = value;
+      renderView();
+    }
+
+    function setHouseVillageFilter(value) {
+      state.houseVillageFilter = value;
+      renderView();
+    }
+
+    function clearHouseFilters() {
+      state.houseSearch = "";
+      state.houseVillageFilter = "";
+      renderView();
+    }
+
+    function houseCard(h) {
+      return `<article class="item">
+        <div class="item-row"><div class="item-title"><div class="house-pin">⌂</div><div><strong>บ้านเลขที่ ${escapeHtml(h.houseNo)}</strong><div class="subtle">${VILLAGES[h.villageNo] || ""}</div></div></div><span class="badge">${escapeHtml(h.createdByName || "")}</span></div>
+        <div class="subtle">${escapeHtml(h.addressNote || "ไม่มีรายละเอียดเพิ่มเติม")}</div>
+        <div><span class="coord ${hasCoords(h) ? "ok" : "missing"}">${hasCoords(h) ? `พิกัด ${escapeHtml(coordText(h))}` : "ยังไม่มีพิกัด"}</span></div>
+        <div class="actions"><button class="secondary" onclick='openPeople("${h.id}")'>ดูคนในบ้าน</button>${hasCoords(h) ? `<button class="secondary" onclick='openMapsForHouseId("${h.id}")'>แผนที่</button>` : ""}<button class="ghost" onclick='openHouseFormById("${h.id}")'>แก้ไขบ้าน</button><button class="danger" onclick='confirmDeleteHouse("${h.id}")'>ลบบ้าน</button></div>
+      </article>`;
+    }
+
+    function reportsView() {
+      if (!state.reportLoaded) setTimeout(loadReportRows, 0);
+      return `
+        <div class="section-title"><div><h2>รายงาน</h2><div class="subtle">ส่งออกข้อมูลตามสิทธิ์การมองเห็นของผู้ใช้งาน</div></div></div>
+        <div class="quick-grid">
+          <div class="quick-card"><div><b>Excel</b><span>ไฟล์ CSV เปิดด้วย Excel ได้ทันที</span></div><button onclick="exportExcel()">⇩</button></div>
+          <div class="quick-card"><div><b>PDF</b><span>เปิดหน้าพิมพ์เพื่อบันทึกเป็น PDF</span></div><button onclick="exportPdf()">⎙</button></div>
+        </div>
+        ${specialReportsView()}
+        <div class="panel"><div class="panel-head"><strong>ตารางสรุป</strong></div><div class="table-wrap">${villageTable()}</div></div>`;
+    }
+
+    function specialReportsView() {
+      const rows = getSpecialReportRows();
+      return `<div class="panel">
+        <div class="panel-head"><strong>รายงานเฉพาะกลุ่ม</strong><span class="badge">${num(rows.length)} คน</span></div>
+        <div class="panel-body">
+          <div class="toolbar">
+            <div class="toolbar-row">
+              <label>เลือกกลุ่มรายงาน<select onchange="setSpecialReportType(this.value)">${specialReportOptions().map(opt => `<option value="${opt.key}" ${state.specialReportType === opt.key ? "selected" : ""}>${opt.label}</option>`).join("")}</select></label>
+              <div class="actions"><button onclick="exportSpecialReportExcel()">Excel กลุ่มนี้</button><button class="secondary" onclick="printSpecialReport()">PDF/พิมพ์</button></div>
+            </div>
+          </div>
+          ${specialReportSummary(rows)}
+          <div class="table-wrap">${specialReportTable(rows)}</div>
+        </div>
+      </div>`;
+    }
+
+    function specialReportOptions() {
+      return [
+        { key: "elderly", label: "รายชื่อผู้สูงอายุ 60 ปีขึ้นไป" },
+        { key: "homebound", label: "ผู้สูงอายุติดบ้าน" },
+        { key: "bedridden", label: "ผู้สูงอายุติดเตียง" },
+        { key: "disabled", label: "ผู้พิการ" },
+        { key: "chronic", label: "ผู้มีโรคประจำตัว" },
+        { key: "movedout", label: "คนย้ายออกนอกเขต" }
+      ];
+    }
+
+    function setSpecialReportType(value) {
+      state.specialReportType = value;
+      renderView();
+    }
+
+    function getSpecialReportRows() {
+      return (state.reportRows || []).filter(p => {
+        const age = Number(p.age) || 0;
+        if (state.specialReportType === "elderly") return age >= 60;
+        if (state.specialReportType === "homebound") return p.elderlyType === "ติดบ้าน";
+        if (state.specialReportType === "bedridden") return p.elderlyType === "ติดเตียง";
+        if (state.specialReportType === "disabled") return p.disabled === "พิการ";
+        if (state.specialReportType === "chronic") return String(p.chronicDisease || "").trim();
+        if (state.specialReportType === "movedout") return p.residenceType === "ย้ายออกนอกเขตแล้ว";
+        return false;
+      });
+    }
+
+    function specialReportSummary(rows) {
+      const male = rows.filter(p => p.gender === "ชาย").length;
+      const female = rows.filter(p => p.gender === "หญิง").length;
+      return `<div class="report-summary">
+        <div class="report-chip"><span>ทั้งหมด</span><strong>${num(rows.length)}</strong></div>
+        <div class="report-chip"><span>ชาย</span><strong>${num(male)}</strong></div>
+        <div class="report-chip"><span>หญิง</span><strong>${num(female)}</strong></div>
+        <div class="report-chip"><span>มีพิกัดบ้าน</span><strong>${num(rows.filter(p => houseById(p.houseId) && hasCoords(houseById(p.houseId))).length)}</strong></div>
+      </div>`;
+    }
+
+    function specialReportTable(rows) {
+      if (!rows.length) return `<div class="empty-state"><div><strong>ไม่พบข้อมูลในกลุ่มนี้</strong><span>ลองเลือกกลุ่มรายงานอื่น หรือตรวจสอบข้อมูลประชาชน</span></div></div>`;
+      return `<table><thead><tr><th>หมู่บ้าน</th><th>บ้านเลขที่</th><th>ชื่อ-สกุล</th><th>เพศ</th><th>อายุ</th><th>รายละเอียด</th><th>อยู่อาศัย</th><th>ตรวจสอบ</th></tr></thead><tbody>
+        ${rows.map(p => `<tr><td>${VILLAGES[p.villageNo] || ""}</td><td>${escapeHtml(p.houseNo || "")}</td><td>${escapeHtml([p.prefix, p.firstName, p.lastName].filter(Boolean).join(" "))}</td><td>${escapeHtml(p.gender || "")}</td><td>${escapeHtml(p.age || "")}</td><td>${escapeHtml(specialDetail(p))}</td><td>${escapeHtml(p.residenceType || "")}</td><td>${escapeHtml(p.reviewStatus || "รอตรวจสอบ")}</td></tr>`).join("")}
+      </tbody></table>`;
+    }
+
+    function specialDetail(p) {
+      if (state.specialReportType === "elderly") return p.elderlyType || "ผู้สูงอายุ";
+      if (state.specialReportType === "homebound" || state.specialReportType === "bedridden") return p.elderlyType || "";
+      if (state.specialReportType === "disabled") return p.disabled || "";
+      if (state.specialReportType === "chronic") return p.chronicDisease || "";
+      if (state.specialReportType === "movedout") return p.updatedDate ? `ปรับปรุง ${p.updatedDate}` : "";
+      return "";
+    }
+
+    function usersView() {
+      return `<div class="section-title"><div><h2>จัดการผู้ใช้งาน</h2><div class="subtle">อนุมัติ ระงับ และกำหนดบทบาทผู้ใช้</div></div></div>
+        <div class="panel">
+          <div class="panel-head"><strong>นำเข้าผู้ใช้งานจากระบบ DM</strong><span class="badge">Users.xlsx</span></div>
+          <div class="panel-body">
+            <form class="grid" onsubmit="importDmUsers(event)">
+              <label>ไฟล์ผู้ใช้งานจากระบบ DM<input id="dmUsersFile" name="dmUsersFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required></label>
+              <label>รหัสผ่านเริ่มต้นสำหรับผู้ใช้ใหม่<input name="defaultPassword" value="123456" required></label>
+              <p class="subtle">ระบบจะเพิ่มผู้ใช้ใหม่และอัปเดตข้อมูลผู้ใช้เดิมตาม Username โดยแปลง Role: osm เป็น อสม., staff/viewer เป็นเจ้าหน้าที่ รพ.สต. ผู้ใช้ใหม่จะใช้รหัสผ่านเริ่มต้นนี้</p>
+              <button type="submit">นำเข้า Users.xlsx</button>
+            </form>
+          </div>
+        </div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>ผู้ใช้</th><th>ชื่อ</th><th>บทบาท</th><th>หมู่บ้าน</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>
+        ${state.users.map(u => `<tr><td>${u.username}</td><td>${u.displayName}</td><td>${roleText(u.role)}</td><td>${VILLAGES[u.villageNo] || "-"}</td><td>${statusBadge(u)}</td><td><div class="actions"><button class="secondary" onclick="setUser('${u.id}','active',true,'${u.role}')">อนุมัติ</button><button class="danger" onclick="setUser('${u.id}','suspended',false,'${u.role}')">ระงับ</button></div></td></tr>`).join("")}
+        </tbody></table></div></div>`;
+    }
+
+    function logsView() {
+      return `<div class="section-title"><div><h2>Logger</h2><div class="subtle">ติดตามการใช้งานและสถิติการเข้าเว็บ</div></div></div>
+      <div class="cards"><div class="stat blue"><span>รายการใช้งานล่าสุด</span><strong>${state.logs.length}</strong></div><div class="stat green"><span>Visit ล่าสุด</span><strong>${state.visits.length}</strong></div></div>
+      <div class="panel"><div class="panel-head"><strong>ประวัติการทำงาน</strong></div><div class="table-wrap"><table><thead><tr><th>เวลา</th><th>ผู้ใช้</th><th>บทบาท</th><th>Action</th><th>รายละเอียด</th></tr></thead><tbody>${state.logs.map(l => `<tr><td>${fmt(l.timestamp)}</td><td>${l.username}</td><td>${roleText(l.role)}</td><td>${l.action}</td><td>${escapeHtml(l.detail)}</td></tr>`).join("")}</tbody></table></div></div>`;
+    }
+
+    function openHouseForm(h = {}) {
+      const lockedVillage = state.user.role === "vhv" ? state.user.villageNo : (h.villageNo || "");
+      modal(`<h3>${h.id ? "แก้ไขบ้านเลขที่" : "เพิ่มบ้านเลขที่"}</h3>`, `
+        <form class="grid" onsubmit="saveHouse(event, '${h.id || ""}')">
+          <label>บ้านเลขที่<input name="houseNo" value="${escapeAttr(h.houseNo || "")}" required></label>
+          <label>หมู่บ้าน<select name="villageNo" required ${state.user.role === "vhv" ? "disabled" : ""}>${villageOptions(lockedVillage)}</select></label>
+          <label>รายละเอียดที่อยู่<textarea name="addressNote">${escapeHtml(h.addressNote || "")}</textarea></label>
+          <div class="grid two"><label>ละติจูด<input name="lat" value="${escapeAttr(h.lat || "")}"></label><label>ลองจิจูด<input name="lng" value="${escapeAttr(h.lng || "")}"></label></div>
+          <div class="actions"><button type="button" class="secondary" onclick="fillCurrentLocation(this.form)">ดึงพิกัดปัจจุบัน</button>${hasCoords(h) ? `<button type="button" class="ghost" onclick='openMapsForHouseId("${h.id}")'>เปิดพิกัดเดิม</button>` : ""}</div>
+          <input type="hidden" name="fixedVillageNo" value="${lockedVillage}">
+          <button type="submit">บันทึกบ้านเลขที่</button>
+        </form>`);
+    }
+
+    function openHouseFormById(id) {
+      const house = state.houses.find(h => h.id === id);
+      if (!house) return showError(new Error("ไม่พบบ้านเลขที่"));
+      openHouseForm(house);
+    }
+
+    function openPeople(houseId) {
+      const house = state.houses.find(h => h.id === houseId);
+      state.selectedHouse = house;
+      api("peopleForHouse", state.token, houseId).then(rows => {
+        state.people = rows || [];
+        renderPeopleModal();
+      }).catch(showError);
+    }
+
+    function renderPeopleModal() {
+      const house = state.selectedHouse;
+      const people = filteredPeople();
+      modal(`<h3>บ้านเลขที่ ${escapeHtml(house.houseNo)}</h3>`, `
+        <div class="actions"><button onclick="openPersonForm()">+ เพิ่มประชาชน</button></div>
+        ${peopleFilters()}
+        <div class="list">${people.length ? people.map(personCard).join("") : `<div class="empty-state"><div><strong>ไม่พบประชาชนตามตัวกรอง</strong><span>ลองเปลี่ยนคำค้นหา หรือเพิ่มประชาชนใหม่</span></div></div>`}</div>`);
+    }
+
+    function peopleFilters() {
+      return `<div class="toolbar">
+        <label>ค้นหาชื่อ/โรค/ประเภทการอยู่อาศัย<input value="${escapeAttr(state.personSearch)}" placeholder="เช่น สมชาย, เบาหวาน, ติดเตียง" oninput="state.personSearch=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault(); renderPeopleModal();}"></label>
+        <div class="actions"><button onclick="renderPeopleModal()">ค้นหา</button><button class="secondary" onclick="state.personSearch=''; state.personFilter='all'; state.reviewFilter='all'; renderPeopleModal()">ล้างตัวกรอง</button></div>
+        <div class="filter-pills">
+          ${filterPill("all", "ทั้งหมด")}
+          ${filterPill("elderly", "ผู้สูงอายุ 60+")}
+          ${filterPill("disabled", "พิการ")}
+          ${filterPill("chronic", "มีโรคประจำตัว")}
+          ${filterPill("bedridden", "ติดเตียง")}
+        </div>
+        <div class="filter-pills">
+          ${reviewFilterPill("all", "ทุกสถานะ")}
+          ${reviewFilterPill("รอตรวจสอบ", "รอตรวจสอบ")}
+          ${reviewFilterPill("ตรวจแล้ว", "ตรวจแล้ว")}
+          ${reviewFilterPill("ต้องแก้ไข", "ต้องแก้ไข")}
+        </div>
+        <div class="subtle">แสดง ${num(filteredPeople().length)} จาก ${num(state.people.length)} คน</div>
+      </div>`;
+    }
+
+    function filterPill(key, label) {
+      return `<button class="filter-pill ${state.personFilter === key ? "active" : ""}" onclick="setPersonFilter('${key}')">${label}</button>`;
+    }
+
+    function reviewFilterPill(key, label) {
+      return `<button class="filter-pill ${state.reviewFilter === key ? "active" : ""}" onclick="setReviewFilter('${key}')">${label}</button>`;
+    }
+
+    function filteredPeople() {
+      const q = normalizeText(state.personSearch);
+      return state.people.filter(p => {
+        const text = normalizeText([p.prefix, p.firstName, p.lastName, p.gender, p.age, p.chronicDisease, p.disabled, p.elderlyType, p.residenceType].join(" "));
+        const matchesText = !q || text.includes(q);
+        const age = Number(p.age) || 0;
+        const matchesFilter =
+          state.personFilter === "all" ||
+          (state.personFilter === "elderly" && age >= 60) ||
+          (state.personFilter === "disabled" && p.disabled === "พิการ") ||
+          (state.personFilter === "chronic" && String(p.chronicDisease || "").trim()) ||
+          (state.personFilter === "bedridden" && p.elderlyType === "ติดเตียง");
+        const review = p.reviewStatus || "รอตรวจสอบ";
+        const matchesReview = state.reviewFilter === "all" || review === state.reviewFilter;
+        return matchesText && matchesFilter && matchesReview;
+      });
+    }
+
+    function setPersonSearch(value) {
+      state.personSearch = value;
+      renderPeopleModal();
+    }
+
+    function setPersonFilter(value) {
+      state.personFilter = value;
+      renderPeopleModal();
+    }
+
+    function setReviewFilter(value) {
+      state.reviewFilter = value;
+      renderPeopleModal();
+    }
+
+    function personCard(p) {
+      const canReview = ["admin", "officer"].includes(state.user.role);
+      return `<article class="item"><div class="item-row"><div><strong>${p.prefix} ${p.firstName} ${p.lastName}</strong><div class="subtle">${p.gender} · อายุ ${p.age || "-"} ปี · ${p.residenceType || "-"}${p.nationalId ? ` · เลขบัตร ${maskNationalId(p.nationalId)}` : ""}</div></div><div class="actions"><span class="badge ${reviewBadgeClass(p.reviewStatus)}">${p.reviewStatus || "รอตรวจสอบ"}</span>${Number(p.age) >= 60 ? `<span class="badge warn">${p.elderlyType || "ผู้สูงอายุ"}</span>` : ""}</div></div>${p.reviewNote ? `<div class="subtle">หมายเหตุ: ${escapeHtml(p.reviewNote)}</div>` : ""}<div class="actions"><button class="ghost" onclick='openPersonFormById("${p.id}")'>แก้ไข</button>${canReview ? `<button class="secondary" onclick='openReviewForm("${p.id}")'>ตรวจสอบ</button>` : ""}<button class="danger" onclick='confirmDeletePerson("${p.id}")'>ลบประชาชน</button></div></article>`;
+    }
+
+    function openPersonFormById(id) {
+      const person = state.people.find(p => p.id === id);
+      if (!person) return showError(new Error("ไม่พบข้อมูลประชาชน"));
+      openPersonForm(person);
+    }
+
+    function openReviewForm(id) {
+      const person = state.people.find(p => p.id === id);
+      if (!person) return showError(new Error("ไม่พบข้อมูลประชาชน"));
+      modal("<h3>ตรวจสอบข้อมูลประชาชน</h3>", `
+        <div class="analysis-card">
+          <strong>${escapeHtml([person.prefix, person.firstName, person.lastName].filter(Boolean).join(" "))}</strong>
+          <div class="subtle">บ้านเลขที่ ${escapeHtml(person.houseNo || "-")} · ${escapeHtml(VILLAGES[person.villageNo] || "")}</div>
+        </div>
+        <form class="grid" onsubmit="saveReview(event, '${person.id}')">
+          ${choiceField("reviewStatus", "สถานะตรวจสอบ", REVIEW_STATUSES, person.reviewStatus || "รอตรวจสอบ", true)}
+          <label>หมายเหตุจากเจ้าหน้าที่<textarea name="reviewNote" placeholder="เช่น ข้อมูลครบถ้วน / กรุณาแก้วันเกิด / ตรวจสอบเลขบัตร">${escapeHtml(person.reviewNote || "")}</textarea></label>
+          <button type="submit">บันทึกผลตรวจสอบ</button>
+        </form>`);
+    }
+
+    function saveReview(e, id) {
+      e.preventDefault();
+      const data = formData(e.target);
+      api("updatePersonReview", state.token, id, data.reviewStatus, data.reviewNote || "").then(res => {
+        state.people = res.people || [];
+        state.dashboard = res.dashboard || state.dashboard;
+        toast("บันทึกสถานะตรวจสอบแล้ว");
+        renderPeopleModal();
+      }).catch(showError);
+    }
+
+    function openPersonForm(p = {}) {
+      const isElderly = Number(p.age || 0) >= 60;
+      modal(`<h3>${p.id ? "แก้ไขประชาชน" : "เพิ่มประชาชน"}</h3>`, `
+        <form class="grid" onsubmit="savePerson(event, '${p.id || ""}')">
+          <label>เลขบัตรประชาชน 13 หลัก<input name="nationalId" value="${escapeAttr(p.nationalId || "")}" inputmode="numeric" maxlength="13" pattern="[0-9]{13}" placeholder="ไม่บังคับ หากกรอกต้องครบ 13 หลัก"></label>
+          <div class="grid three"><label>คำนำหน้า<input name="prefix" value="${escapeAttr(p.prefix || "")}"></label><label>ชื่อ<input name="firstName" value="${escapeAttr(p.firstName || "")}" required></label><label>นามสกุล<input name="lastName" value="${escapeAttr(p.lastName || "")}" required></label></div>
+          ${choiceField("gender", "เพศ", ["ชาย", "หญิง"], p.gender, true)}
+          <div class="grid three"><label>วันเกิด<input name="birthDay" type="number" min="1" max="31" value="${escapeAttr(p.birthDay || "")}" oninput="syncAge(this.form)" required></label><label>เดือนเกิด<input name="birthMonth" type="number" min="1" max="12" value="${escapeAttr(p.birthMonth || "")}" oninput="syncAge(this.form)" required></label><label>ปีเกิด (พ.ศ.)<input name="birthYearBE" type="number" min="2400" max="2700" value="${escapeAttr(p.birthYearBE || "")}" oninput="syncAge(this.form)" required></label></div>
+          <label>อายุ (ปี)<input name="agePreview" value="${escapeAttr(p.age || "")}" readonly></label>
+          <label>โรคประจำตัว<textarea name="chronicDisease">${escapeHtml(p.chronicDisease || "")}</textarea></label>
+          ${choiceField("disabled", "พิการไหม", ["ไม่พิการ", "พิการ"], p.disabled || "ไม่พิการ", true)}
+          <div id="elderlyField" class="${isElderly ? "" : "hidden"}">${choiceField("elderlyType", "ประเภทผู้สูงอายุ", ["ติดสังคม", "ติดบ้าน", "ติดเตียง"], p.elderlyType, false)}</div>
+          ${choiceField("residenceType", "ประเภทการอยู่อาศัย", RESIDENCE_TYPES, p.residenceType || RESIDENCE_TYPES[0], true)}
+          <label>วันที่ปรับปรุงข้อมูล<input name="updatedDate" value="${escapeAttr(p.updatedDate || todayThai())}" required></label>
+          <button type="submit">บันทึกประชาชน</button>
+        </form>`);
+    }
+
+    function choiceField(name, label, options, value = "", required = false) {
+      return `<div class="choice-field"><div class="choice-label">${label}</div><div class="choice-grid">
+        ${options.map((option, index) => {
+          const optionValue = typeof option === "object" ? option.value : option;
+          const optionLabel = typeof option === "object" ? option.label : option;
+          const checked = String(value || "") === String(optionValue) || (!value && required && index === 0);
+          return `<label class="choice-option"><input type="radio" name="${name}" value="${escapeAttr(optionValue)}" ${checked ? "checked" : ""} ${required ? "required" : ""}>${escapeHtml(optionLabel)}</label>`;
+        }).join("")}
+      </div></div>`;
+    }
+
+    function villageChoiceField(name, label, value = "", required = false) {
+      const options = Object.keys(VILLAGES).map(no => ({ value: no, label: VILLAGES[no] }));
+      return `<div class="choice-field"><div class="choice-label">${label}</div><div class="choice-grid village-choice">
+        ${options.map((option, index) => {
+          const checked = String(value || "") === String(option.value) || (!value && required && index === 0);
+          return `<label class="choice-option"><input type="radio" name="${name}" value="${escapeAttr(option.value)}" ${checked ? "checked" : ""} ${required ? "required" : ""}>${escapeHtml(option.label)}</label>`;
+        }).join("")}
+      </div></div>`;
+    }
+
+    function modal(title, body) {
+      const m = document.getElementById("modal");
+      m.innerHTML = `<div class="dialog"><div class="dialog-head">${title}<button class="icon secondary" onclick="closeModal()">×</button></div><div class="dialog-body">${body}</div></div>`;
+      m.classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("show");
+    }
+
+    function openProfile() {
+      const u = state.user;
+      modal("<h3>โปรไฟล์ผู้ใช้งาน</h3>", `
+        <div class="analysis-card">
+          <div class="matrix-head"><strong>${escapeHtml(u.displayName || "")}</strong><span class="badge">${roleText(u.role)}</span></div>
+          <div class="mini-stats">
+            <span>Username <b>${escapeHtml(u.username || "-")}</b></span>
+            <span>หมู่บ้าน <b>${escapeHtml(VILLAGES[u.villageNo] || "-")}</b></span>
+            <span>สถานะ <b>${escapeHtml(u.status || "-")}</b></span>
+            <span>อนุมัติ <b>${u.approved ? "แล้ว" : "รอ"}</b></span>
+          </div>
+        </div>
+        <div class="analysis-card">
+          <div class="matrix-head"><strong>ติดตั้งบนมือถือ</strong><span class="badge">${isStandalone() ? "ติดตั้งแล้ว" : "พร้อมใช้งาน"}</span></div>
+          <div class="subtle">ติดตั้งเป็นไอคอนบนหน้าจอมือถือเพื่อเปิดใช้งานเหมือนแอพ</div>
+          <div class="actions"><button type="button" onclick="installApp()">ติดตั้งแอพ</button></div>
+        </div>
+        <form class="grid" onsubmit="handleChangePassword(event)">
+          <h3>เปลี่ยนรหัสผ่าน</h3>
+          <label>รหัสผ่านเดิม<input name="oldPassword" type="password" autocomplete="current-password" required></label>
+          <label>รหัสผ่านใหม่<input name="newPassword" type="password" autocomplete="new-password" minlength="6" required></label>
+          <label>ยืนยันรหัสผ่านใหม่<input name="confirmPassword" type="password" autocomplete="new-password" minlength="6" required></label>
+          <button type="submit">เปลี่ยนรหัสผ่าน</button>
+        </form>`);
+    }
+
+    function handleChangePassword(e) {
+      e.preventDefault();
+      const data = formData(e.target);
+      if (data.newPassword !== data.confirmPassword) {
+        showError(new Error("รหัสผ่านใหม่และยืนยันรหัสผ่านไม่ตรงกัน"));
+        return;
+      }
+      api("changePassword", state.token, data.oldPassword, data.newPassword).then(() => {
+        toast("เปลี่ยนรหัสผ่านแล้ว");
+        closeModal();
+      }).catch(showError);
+    }
+
+    async function installApp() {
+      if (isStandalone()) {
+        toast("แอพถูกติดตั้งอยู่แล้ว");
+        return;
+      }
+      if (state.installPrompt) {
+        const promptEvent = state.installPrompt;
+        state.installPrompt = null;
+        state.canInstall = false;
+        promptEvent.prompt();
+        await promptEvent.userChoice.catch(() => null);
+        return;
+      }
+      modal("<h3>ติดตั้งแอพบนมือถือ</h3>", `
+        <div class="analysis-card">
+          <strong>Android / Chrome</strong>
+          <div class="subtle">เปิดผ่าน URL แบบ https แล้วกดเมนู ⋮ จากนั้นเลือก “ติดตั้งแอป” หรือ “Add to Home screen”</div>
+        </div>
+        <div class="analysis-card">
+          <strong>iPhone / Safari</strong>
+          <div class="subtle">กดปุ่ม Share แล้วเลือก “Add to Home Screen”</div>
+        </div>
+        <div class="analysis-card">
+          <strong>ข้อกำหนด</strong>
+          <div class="subtle">ต้องเปิดผ่าน Google Apps Script Web app หรือ https:// ไม่ใช่ file:// จึงจะติดตั้งได้เต็มรูปแบบ</div>
+        </div>`);
+    }
+
+    function isStandalone() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    function registerServiceWorker() {
+      if (!("serviceWorker" in navigator)) return;
+      if (!/^https?:$/.test(location.protocol)) return;
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const data = formData(e.target);
+      api("login", data.username, data.password, navigator.userAgent).then(res => {
+        state.token = res.token;
+        safeStorage.set("khamyai_token", res.token);
+        toast("เข้าสู่ระบบสำเร็จ");
+        boot();
+      }).catch(showError);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      api("registerUser", formData(e.target)).then(res => {
+        toast(res.message || "ส่งคำขอสมัครแล้ว");
+        renderLogin("login");
+      }).catch(showError);
+    }
+
+    function handleLogout() {
+      api("logout", state.token).catch(() => {}).finally(() => {
+        safeStorage.remove("khamyai_token");
+        state.token = "";
+        renderLogin();
+      });
+    }
+
+    function saveHouse(e, id) {
+      e.preventDefault();
+      const data = formData(e.target);
+      data.id = id;
+      if (data.fixedVillageNo) data.villageNo = data.fixedVillageNo;
+      if ((data.lat || data.lng) && !validCoords(data.lat, data.lng)) {
+        showError(new Error("พิกัดไม่ถูกต้อง กรุณาตรวจสอบละติจูด/ลองจิจูด"));
+        return;
+      }
+      api("saveHouse", state.token, data).then(res => {
+        state.houses = res.houses || [];
+        state.dashboard = res.dashboard || state.dashboard;
+        closeModal();
+        toast("บันทึกบ้านเลขที่แล้ว");
+        renderApp();
+      }).catch(showError);
+    }
+
+    function fillCurrentLocation(form) {
+      if (!navigator.geolocation) {
+        showError(new Error("อุปกรณ์นี้ไม่รองรับการดึงพิกัด"));
+        return;
+      }
+      toast("กำลังดึงพิกัดจากอุปกรณ์...");
+      navigator.geolocation.getCurrentPosition(pos => {
+        form.lat.value = pos.coords.latitude.toFixed(6);
+        form.lng.value = pos.coords.longitude.toFixed(6);
+        toast("ดึงพิกัดสำเร็จ");
+      }, err => {
+        showError(new Error(err.message || "ไม่สามารถดึงพิกัดได้"));
+      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    }
+
+    function openMapsForHouse(house) {
+      if (!hasCoords(house)) {
+        showError(new Error("บ้านหลังนี้ยังไม่มีพิกัด"));
+        return;
+      }
+      window.open(mapsUrl(house), "_blank");
+    }
+
+    function openMapsForHouseId(id) {
+      const house = state.houses.find(h => h.id === id);
+      if (!house) return showError(new Error("ไม่พบบ้านเลขที่"));
+      openMapsForHouse(house);
+    }
+
+    function hasCoords(house) {
+      return validCoords(house && house.lat, house && house.lng);
+    }
+
+    function validCoords(lat, lng) {
+      const la = Number(lat);
+      const ln = Number(lng);
+      return Number.isFinite(la) && Number.isFinite(ln) && la >= -90 && la <= 90 && ln >= -180 && ln <= 180;
+    }
+
+    function mapsUrl(house) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${house.lat},${house.lng}`)}`;
+    }
+
+    function coordText(house) {
+      return `${Number(house.lat).toFixed(6)}, ${Number(house.lng).toFixed(6)}`;
+    }
+    function houseById(id) {
+      return state.houses.find(h => h.id === id);
+    }
+
+    function confirmDeleteHouse(id) {
+      const house = state.houses.find(h => h.id === id);
+      if (!house) return;
+      const ok = confirm(`ยืนยันลบบ้านเลขที่ ${house.houseNo} ${VILLAGES[house.villageNo] || ""}\n\nระบบจะลบข้อมูลประชาชนที่อยู่ในบ้านนี้ด้วย`);
+      if (!ok) return;
+      api("deleteHouse", state.token, id).then(res => {
+        state.houses = res.houses || [];
+        state.dashboard = res.dashboard || state.dashboard;
+        state.selectedHouse = null;
+        state.people = [];
+        toast(`ลบบ้านแล้ว${res.deletedPeople ? ` พร้อมประชาชน ${res.deletedPeople} คน` : ""}`);
+        renderApp();
+      }).catch(showError);
+    }
+
+    function savePerson(e, id) {
+      e.preventDefault();
+      const data = formData(e.target);
+      data.nationalId = normalizeNationalId(data.nationalId);
+      if (data.nationalId && !/^\d{13}$/.test(data.nationalId)) {
+        showError(new Error("เลขบัตรประชาชนต้องเป็นตัวเลข 13 หลัก"));
+        return;
+      }
+      const duplicateMessage = duplicatePersonMessage(data, id);
+      if (duplicateMessage) {
+        showError(new Error(duplicateMessage));
+        return;
+      }
+      data.id = id;
+      data.houseId = state.selectedHouse.id;
+      api("savePerson", state.token, data).then(res => {
+        state.people = res.people || [];
+        state.dashboard = res.dashboard || state.dashboard;
+        toast("บันทึกข้อมูลประชาชนแล้ว");
+        renderPeopleModal();
+      }).catch(showError);
+    }
+
+    function confirmDeletePerson(id) {
+      const person = state.people.find(p => p.id === id);
+      if (!person) return;
+      const ok = confirm(`ยืนยันลบ ${person.prefix || ""} ${person.firstName || ""} ${person.lastName || ""}`);
+      if (!ok) return;
+      api("deletePerson", state.token, id).then(res => {
+        state.people = res.people || [];
+        state.dashboard = res.dashboard || state.dashboard;
+        toast("ลบข้อมูลประชาชนแล้ว");
+        renderPeopleModal();
+      }).catch(showError);
+    }
+
+    function setUser(id, status, approved, role) {
+      api("updateUserStatus", state.token, id, status, approved, role).then(res => {
+        state.users = res.users || [];
+        toast("อัปเดตผู้ใช้งานแล้ว");
+        renderApp();
+      }).catch(showError);
+    }
+
+    function importDmUsers(e) {
+      e.preventDefault();
+      const file = e.target.dmUsersFile.files && e.target.dmUsersFile.files[0];
+      if (!file) return showError(new Error("กรุณาเลือกไฟล์ Users.xlsx"));
+      if (!/\.xlsx$/i.test(file.name)) return showError(new Error("รองรับเฉพาะไฟล์ .xlsx"));
+      const defaultPassword = e.target.defaultPassword.value || "123456";
+      const reader = new FileReader();
+      reader.onload = () => {
+        const base64 = String(reader.result || "").split(",").pop();
+        api("importDmUsersFromXlsx", state.token, file.name, base64, defaultPassword).then(res => {
+          state.users = res.users || [];
+          toast(`นำเข้าแล้ว: เพิ่ม ${num(res.created)} อัปเดต ${num(res.updated)} ข้าม ${num(res.skipped)}`);
+          if (res.errors && res.errors.length) toast(`มีรายการที่ข้าม ${res.errors.length} รายการ`);
+          renderApp();
+        }).catch(showError);
+      };
+      reader.onerror = () => showError(new Error("อ่านไฟล์ไม่สำเร็จ"));
+      reader.readAsDataURL(file);
+    }
+
+    function refresh(show = true) {
+      api("getBootstrap", state.token).then(data => {
+        state.dashboard = data.dashboard;
+        state.houses = data.houses || [];
+        state.users = data.users || [];
+        state.logs = data.logs || [];
+        state.visits = data.visits || [];
+        if (show) toast("อัปเดตข้อมูลแล้ว");
+        renderApp();
+      }).catch(showError);
+    }
+
+    function exportExcel() {
+      api("getReportRows", state.token).then(res => {
+        const rows = res.rows || [];
+        state.reportRows = rows;
+        state.reportLoaded = true;
+        const header = ["หมู่บ้าน","บ้านเลขที่","คำนำหน้า","ชื่อ","นามสกุล","เพศ","วันเกิด","อายุ","โรคประจำตัว","พิการ","ประเภทผู้สูงอายุ","ประเภทการอยู่อาศัย","วันที่ปรับปรุง"];
+        const body = rows.map(p => [VILLAGES[p.villageNo], p.houseNo, p.prefix, p.firstName, p.lastName, p.gender, `${p.birthDay}/${p.birthMonth}/${p.birthYearBE}`, p.age, p.chronicDisease, p.disabled, p.elderlyType, p.residenceType, p.updatedDate]);
+        const csv = [header, ...body].map(r => r.map(csvCell).join(",")).join("\n");
+        download(`รายงานประชากรตำบลคำใหญ่_${todayThai().replaceAll("/","-")}.csv`, "\ufeff" + csv, "text/csv;charset=utf-8");
+      }).catch(showError);
+    }
+
+    function exportSpecialReportExcel() {
+      const rows = getSpecialReportRows();
+      const label = currentSpecialReportLabel();
+      const header = ["หมู่บ้าน","บ้านเลขที่","เลขบัตร","คำนำหน้า","ชื่อ","นามสกุล","เพศ","อายุ","รายละเอียด","โรคประจำตัว","พิการ","ประเภทผู้สูงอายุ","ประเภทการอยู่อาศัย","วันที่ปรับปรุง","สถานะตรวจสอบ"];
+      const body = rows.map(p => [VILLAGES[p.villageNo], p.houseNo, p.nationalId, p.prefix, p.firstName, p.lastName, p.gender, p.age, specialDetail(p), p.chronicDisease, p.disabled, p.elderlyType, p.residenceType, p.updatedDate, p.reviewStatus || "รอตรวจสอบ"]);
+      const csv = [header, ...body].map(r => r.map(csvCell).join(",")).join("\n");
+      download(`${label}_${todayThai().replaceAll("/","-")}.csv`, "\ufeff" + csv, "text/csv;charset=utf-8");
+    }
+
+    function printSpecialReport() {
+      const rows = getSpecialReportRows();
+      const label = currentSpecialReportLabel();
+      const w = window.open("", "_blank");
+      w.document.write(`<html><head><title>${label}</title><style>body{font-family:'Leelawadee UI','Sarabun','Noto Sans Thai',Tahoma,sans-serif;padding:24px;line-height:1.55;color:#16212f}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:7px 6px;font-size:12px;line-height:1.45}th{font-weight:700;background:#f2f7fa}h1{font-size:21px;line-height:1.35;margin:0 0 8px}p{font-size:12px;color:#667085}</style></head><body><h1>${label}</h1><p>จำนวน ${num(rows.length)} คน · ${todayThai()}</p>${specialReportTable(rows)}<p>copyright งานสารสนเทศ โรงพยาบาลส่งเสริมสุขภาพตำบลบ้านคำใหญ่</p><script>window.print()<\/script></body></html>`);
+      w.document.close();
+    }
+
+    function currentSpecialReportLabel() {
+      const item = specialReportOptions().find(opt => opt.key === state.specialReportType);
+      return item ? item.label : "รายงานเฉพาะกลุ่ม";
+    }
+
+    function exportPdf() {
+      const w = window.open("", "_blank");
+      w.document.write(`<html><head><title>รายงาน PDF</title><style>body{font-family:'Leelawadee UI','Sarabun','Noto Sans Thai',Tahoma,sans-serif;padding:24px;line-height:1.55;color:#16212f}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:7px 6px;font-size:12px;line-height:1.45}th{font-weight:700;background:#f2f7fa}h1{font-size:21px;line-height:1.35;margin:0 0 14px}p{font-size:12px;color:#667085}</style></head><body><h1>รายงานสรุปประชากรรายหมู่บ้าน ตำบลคำใหญ่</h1>${villageTable()}<p>copyright งานสารสนเทศ โรงพยาบาลส่งเสริมสุขภาพตำบลบ้านคำใหญ่</p><script>window.print()<\/script></body></html>`);
+      w.document.close();
+    }
+
+    function openVillagePopup() {
+      modal("<h3>สรุปรายหมู่บ้าน</h3>", `<div class="table-wrap">${villageTable()}</div>`);
+    }
+
+    function syncAge(form) {
+      const age = calcAge(form.birthDay.value, form.birthMonth.value, form.birthYearBE.value);
+      form.agePreview.value = age || "";
+      const field = document.getElementById("elderlyField");
+      const elderly = Number(age) >= 60;
+      if (field) field.classList.toggle("hidden", !elderly);
+      if (!elderly && form.elderlyType) {
+        const checked = form.querySelector('input[name="elderlyType"]:checked');
+        if (checked) checked.checked = false;
+      }
+    }
+
+    function calcAge(day, month, yearBE) {
+      const y = Number(yearBE) - 543, m = Number(month) - 1, d = Number(day);
+      if (!y || Number.isNaN(m) || !d) return "";
+      const birth = new Date(y, m, d), now = new Date();
+      let age = now.getFullYear() - birth.getFullYear();
+      if (now.getMonth() < birth.getMonth() || (now.getMonth() === birth.getMonth() && now.getDate() < birth.getDate())) age--;
+      return Math.max(age, 0);
+    }
+
+    function formData(form) {
+      return Object.fromEntries(new FormData(form).entries());
+    }
+    function normalizeText(value) {
+      return String(value || "").toLowerCase().replace(/\s+/g, "");
+    }
+    function normalizeNationalId(value) {
+      return String(value || "").replace(/\D/g, "");
+    }
+    function duplicatePersonMessage(data, id) {
+      if (data.nationalId) {
+        const sameId = state.people.find(p => p.id !== id && normalizeNationalId(p.nationalId) === data.nationalId);
+        if (sameId) return `เลขบัตรประชาชนนี้มีอยู่แล้วในบ้านนี้: ${sameId.firstName || ""} ${sameId.lastName || ""}`;
+      }
+      const firstName = normalizeText(data.firstName);
+      const lastName = normalizeText(data.lastName);
+      const birthKey = [data.birthDay, data.birthMonth, data.birthYearBE].join("-");
+      const duplicate = state.people.find(p =>
+        p.id !== id &&
+        normalizeText(p.firstName) === firstName &&
+        normalizeText(p.lastName) === lastName &&
+        [p.birthDay, p.birthMonth, p.birthYearBE].join("-") === birthKey
+      );
+      return duplicate ? "พบข้อมูลซ้ำในบ้านเดียวกัน จากชื่อ-นามสกุลและวันเกิดเดียวกัน" : "";
+    }
+    function maskNationalId(value) {
+      const id = normalizeNationalId(value);
+      return id.length === 13 ? `${id.slice(0, 1)}-${id.slice(1, 5)}-${id.slice(5, 10)}-${id.slice(10, 12)}-${id.slice(12)}` : escapeHtml(value || "");
+    }
+    function reviewBadgeClass(status) {
+      if (status === "ตรวจแล้ว") return "review-ok";
+      if (status === "ต้องแก้ไข") return "review-fix";
+      return "review-pending";
+    }
+    function villageOptions(selected = "") {
+      return `<option value="">เลือกหมู่บ้าน</option>` + Object.entries(VILLAGES).map(([no, name]) => `<option value="${no}" ${String(selected) === no ? "selected" : ""}>${name}</option>`).join("");
+    }
+    function roleText(role) { return ({ admin: "ผู้ดูแลระบบ", officer: "เจ้าหน้าที่ รพ.สต.", vhv: "อสม.", guest: "ผู้เยี่ยมชม" })[role] || role; }
+    function statusBadge(u) { return `<span class="badge ${u.status === "active" ? "ok" : u.status === "pending" ? "warn" : "stop"}">${u.approved ? "อนุมัติ" : "รอ/ระงับ"} · ${u.status}</span>`; }
+    function sel(a, b) { return String(a || "") === String(b || "") ? "selected" : ""; }
+    function num(n) { return Number(n || 0).toLocaleString("th-TH"); }
+    function percent(value, total) { return total ? `${Math.round((Number(value || 0) / Number(total)) * 100)}% ของทั้งหมด` : "รอข้อมูล"; }
+    function percentNumber(value, total) { return total ? Math.round((Number(value || 0) / Number(total)) * 100) : 0; }
+    function fmt(v) { return v ? new Date(v).toLocaleString("th-TH") : "-"; }
+    function todayThai() { const d = new Date(); return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()+543}`; }
+    function csvCell(v) { return `"${String(v || "").replaceAll('"', '""')}"`; }
+    function download(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); URL.revokeObjectURL(a.href); }
+    function showLoading(message = "กรุณารอสักครู่ ระบบกำลังประมวลผล") {
+      loadingCount += 1;
+      const popup = document.getElementById("loadingPopup");
+      const text = document.getElementById("loadingMessage");
+      if (text) text.textContent = message;
+      if (popup) {
+        popup.classList.add("show");
+        popup.setAttribute("aria-hidden", "false");
+      }
+    }
+    function hideLoading(force = false) {
+      loadingCount = force ? 0 : Math.max(0, loadingCount - 1);
+      if (loadingCount > 0) return;
+      const popup = document.getElementById("loadingPopup");
+      if (popup) {
+        popup.classList.remove("show");
+        popup.setAttribute("aria-hidden", "true");
+      }
+    }
+    function toast(msg) { const box = document.getElementById("toast"); const el = document.createElement("div"); el.textContent = msg; box.appendChild(el); setTimeout(() => el.remove(), 3200); }
+    function showError(err) { hideLoading(true); toast(err && err.message ? err.message : String(err)); }
+    function escapeHtml(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+    function escapeAttr(v) { return escapeHtml(v).replaceAll("\n", " "); }
+
+    const mock = {
+      users: [{ id: "u1", username: "admin", displayName: "ผู้ดูแล ระบบ", role: "admin", status: "active", approved: true, villageNo: "" }],
+      houses: [{ id: "h1", houseNo: "12/3", villageNo: "7", addressNote: "ใกล้ศาลาประชาคม", lat: "16.432100", lng: "102.823400", createdBy: "u1", createdByName: "ผู้ดูแล ระบบ" }],
+      people: [{ id: "p1", houseId: "h1", houseNo: "12/3", villageNo: "7", nationalId: "1234567890123", prefix: "นาย", firstName: "สมชาย", lastName: "ใจดี", gender: "ชาย", birthDay: "1", birthMonth: "1", birthYearBE: "2500", age: "69", chronicDisease: "เบาหวาน", disabled: "ไม่พิการ", elderlyType: "ติดสังคม", residenceType: RESIDENCE_TYPES[0], updatedDate: todayThai(), reviewStatus: "รอตรวจสอบ", reviewNote: "", createdBy: "u1", createdByName: "ผู้ดูแล ระบบ" }]
+    };
+    async function mockApi(name, ...args) {
+      if (name === "login") return { ok: true, token: "mock", user: mock.users[0] };
+      if (name === "registerUser") return { ok: true, message: "ส่งคำขอสมัครแล้ว" };
+      if (name === "getBootstrap") return { ok: true, user: mock.users[0], houses: mock.houses, users: mock.users, logs: [], visits: [], dashboard: mockDashboard() };
+      if (name === "peopleForHouse") return mock.people.filter(p => p.houseId === args[1]);
+      if (name === "saveHouse") { const p = args[1]; if (mock.houses.some(x => x.id !== p.id && x.villageNo === p.villageNo && normalizeHouseNo(x.houseNo) === normalizeHouseNo(p.houseNo))) throw new Error(`บ้านเลขที่ ${p.houseNo} มีอยู่แล้วใน${VILLAGES[p.villageNo] || "หมู่บ้านนี้"}`); const h = { ...p, id: p.id || crypto.randomUUID(), createdByName: "ผู้ดูแล ระบบ" }; mock.houses = mock.houses.filter(x => x.id !== h.id).concat(h); mock.people = mock.people.map(person => person.houseId === h.id ? { ...person, houseNo: h.houseNo, villageNo: h.villageNo } : person); return { ok: true, houses: mock.houses, dashboard: mockDashboard() }; }
+      if (name === "deleteHouse") { const id = args[1]; const deletedPeople = mock.people.filter(p => p.houseId === id).length; mock.people = mock.people.filter(p => p.houseId !== id); mock.houses = mock.houses.filter(h => h.id !== id); return { ok: true, houses: mock.houses, dashboard: mockDashboard(), deletedPeople }; }
+      if (name === "savePerson") { const p = args[1]; const h = mock.houses.find(x => x.id === p.houseId); const item = { ...p, id: p.id || crypto.randomUUID(), houseNo: h.houseNo, villageNo: h.villageNo, age: String(calcAge(p.birthDay, p.birthMonth, p.birthYearBE)) }; mock.people = mock.people.filter(x => x.id !== item.id).concat(item); return { ok: true, people: mock.people.filter(x => x.houseId === p.houseId), dashboard: mockDashboard() }; }
+      if (name === "deletePerson") { const id = args[1]; const person = mock.people.find(p => p.id === id); mock.people = mock.people.filter(p => p.id !== id); return { ok: true, houseId: person ? person.houseId : "", people: person ? mock.people.filter(p => p.houseId === person.houseId) : [], dashboard: mockDashboard() }; }
+      if (name === "updatePersonReview") { const id = args[1]; mock.people = mock.people.map(p => p.id === id ? { ...p, reviewStatus: args[2], reviewNote: args[3] || "", reviewedBy: "ผู้ดูแล ระบบ", reviewedAt: new Date().toISOString() } : p); const person = mock.people.find(p => p.id === id); return { ok: true, people: person ? mock.people.filter(p => p.houseId === person.houseId) : [], dashboard: mockDashboard() }; }
+      if (name === "getReportRows") return { ok: true, rows: mock.people, dashboard: mockDashboard() };
+      if (name === "updateUserStatus") return { ok: true, users: mock.users };
+      if (name === "importDmUsersFromXlsx") {
+        const imported = { id: "u-dm-demo", username: "demoosm", displayName: "อสม. ตัวอย่าง", role: "vhv", status: "active", approved: true, villageNo: "7" };
+        mock.users = mock.users.filter(u => u.username !== imported.username).concat(imported);
+        return { ok: true, users: mock.users, created: 1, updated: 0, skipped: 0, errors: [] };
+      }
+      if (name === "changePassword") return { ok: true };
+      return { ok: true };
+    }
+    function mockDashboard() {
+      const d = emptyDashboard();
+      d.totals.houses = mock.houses.length;
+      d.totals.people = mock.people.length;
+      d.totals.male = mock.people.filter(p => p.gender === "ชาย").length;
+      d.totals.female = mock.people.filter(p => p.gender === "หญิง").length;
+      d.totals.usersToday = 1;
+      d.residenceOverall = countResidence(mock.people);
+      d.byVillage = d.byVillage.map(v => {
+        const rows = mock.people.filter(p => String(p.villageNo) === v.villageNo);
+        return { ...v, total: rows.length, male: rows.filter(p => p.gender === "ชาย").length, female: rows.filter(p => p.gender === "หญิง").length, early: rows.filter(p => Number(p.age) <= 5).length, school: rows.filter(p => Number(p.age) >= 6 && Number(p.age) <= 12).length, teen: rows.filter(p => Number(p.age) >= 13 && Number(p.age) <= 19).length, working: rows.filter(p => Number(p.age) >= 20 && Number(p.age) <= 59).length, elderly: rows.filter(p => Number(p.age) >= 60).length, residence: countResidence(rows) };
+      });
+      d.residenceByVillage = d.byVillage.map(v => ({ villageNo: v.villageNo, villageName: v.villageName, total: v.total, residence: v.residence }));
+      d.residenceByAgeGroup = AGE_GROUPS.map(g => {
+        const rows = mock.people.filter(p => ageGroupKey(Number(p.age)) === g.key);
+        return { ...g, total: rows.length, residence: countResidence(rows) };
+      });
+      return d;
+    }
+    function countResidence(rows) {
+      return RESIDENCE_TYPES.map(type => ({ type, count: rows.filter(p => p.residenceType === type).length }));
+    }
+    function ageGroupKey(age) {
+      if (age <= 5) return "early";
+      if (age <= 12) return "school";
+      if (age <= 19) return "teen";
+      if (age <= 59) return "working";
+      return "elderly";
+    }
+    function normalizeHouseNo(v) { return String(v || "").replace(/\s+/g, "").toLowerCase(); }
+
+    try {
+      registerServiceWorker();
+      boot();
+    } catch (err) {
+      showError(err);
+      renderLogin();
+    }
+  </script>
+</body>
+</html>

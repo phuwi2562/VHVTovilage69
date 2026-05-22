@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>คู่มือการใช้งานระบบบันทึกข้อมูลหลังคาเรือนสำหรับ อสม.</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #64748b;
+      --brand: #0f766e;
+      --brand-soft: #e5f4f1;
+      --line: #d9e2ec;
+      --paper: #ffffff;
+      --soft: #f5f8fb;
+      --warn: #fff7ed;
+      --warn-ink: #9a3412;
+      font-family: "Leelawadee UI", "Sarabun", "Noto Sans Thai", "Segoe UI", Tahoma, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #eef4f8;
+      font-size: 16px;
+      line-height: 1.75;
+      text-rendering: geometricPrecision;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+    .cover {
+      padding: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0f766e, #2563eb);
+      color: #fff;
+      box-shadow: 0 18px 48px rgba(21, 36, 56, .18);
+    }
+    .cover h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 42px);
+      line-height: 1.28;
+    }
+    .cover p { margin: 0; color: rgba(255,255,255,.9); }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(8px);
+    }
+    .toolbar strong { color: var(--brand); }
+    button {
+      min-height: 42px;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 14px;
+      background: var(--brand);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .toc, .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: 0 10px 28px rgba(21,36,56,.07);
+    }
+    .toc {
+      position: sticky;
+      top: 78px;
+      padding: 14px;
+    }
+    .toc h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--brand);
+    }
+    .toc a {
+      display: block;
+      padding: 7px 8px;
+      border-radius: 8px;
+      color: #334155;
+      text-decoration: none;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .toc a:hover { background: var(--brand-soft); color: var(--brand); }
+    .content { display: grid; gap: 12px; }
+    .card { padding: 20px; }
+    h2 {
+      margin: 0 0 10px;
+      color: var(--brand);
+      font-size: 24px;
+      line-height: 1.35;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+    p { margin: 0 0 10px; }
+    ol, ul { margin: 8px 0 0; padding-left: 26px; }
+    li { margin: 5px 0; }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #eef2f7;
+      color: #0f172a;
+      font-family: inherit;
+      font-weight: 700;
+    }
+    .lead {
+      padding: 14px;
+      border-left: 5px solid var(--brand);
+      border-radius: 8px;
+      background: var(--brand-soft);
+    }
+    .note {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--warn);
+      color: var(--warn-ink);
+      font-weight: 600;
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .check {
+      padding: 12px;
+      border: 1px solid #cfe8e4;
+      border-radius: 8px;
+      background: #fbfefd;
+    }
+    .check strong { display: block; color: var(--brand); }
+    .footer {
+      margin-top: 14px;
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (max-width: 760px) {
+      .page { padding: 10px; }
+      .cover { padding: 20px; }
+      .toolbar { position: static; align-items: stretch; flex-direction: column; }
+      .toolbar button { width: 100%; }
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      .card { padding: 16px; }
+      .check-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; font-size: 14px; }
+      .page { max-width: none; padding: 0; }
+      .toolbar, .toc { display: none; }
+      .layout { display: block; }
+      .cover, .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .cover {
+        color: #172033;
+        background: #fff;
+        border: 2px solid var(--brand);
+      }
+      .card { margin: 10px 0; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="cover">
+      <h1>คู่มือการใช้งานระบบบันทึกข้อมูลหลังคาเรือนสำหรับ อสม.</h1>
+      <p>ตำบลคำใหญ่ | งานสารสนเทศ โรงพยาบาลส่งเสริมสุขภาพตำบลบ้านคำใหญ่</p>
+    </section>
+
+    <div class="toolbar">
+      <strong>คู่มือฉบับอ่านง่ายสำหรับใช้งานผ่านมือถือ</strong>
+      <button type="button" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
+    </div>
+
+    <div class="layout">
+      <nav class="toc" aria-label="สารบัญ">
+        <h2>สารบัญ</h2>
+        <a href="#purpose">1. แอพนี้ใช้ทำอะไร</a>
+        <a href="#benefits">2. ประโยชน์และความสำคัญ</a>
+        <a href="#login">3. การเข้าสู่ระบบ</a>
+        <a href="#register">4. การสมัครใช้งาน</a>
+        <a href="#home">5. หน้าหลักของ อสม.</a>
+        <a href="#house">6. การบันทึกบ้านเลขที่</a>
+        <a href="#person">7. การเพิ่มประชาชน</a>
+        <a href="#elderly">8. ผู้สูงอายุ</a>
+        <a href="#residence">9. ประเภทการอยู่อาศัย</a>
+        <a href="#search">10. ค้นหาและกรองข้อมูล</a>
+        <a href="#map">11. พิกัดบ้าน</a>
+        <a href="#install">12. ติดตั้งบนมือถือ</a>
+        <a href="#summary">13. สรุปขั้นตอนสั้น</a>
+      </nav>
+
+      <section class="content">
+        <article id="purpose" class="card">
+          <h2>1. แอพนี้ใช้ทำอะไร</h2>
+          <p class="lead">ระบบนี้จัดทำขึ้นเพื่อให้ อสม. บันทึกข้อมูลหลังคาเรือนและประชาชนในเขตรับผิดชอบผ่านโทรศัพท์มือถือได้สะดวก รวดเร็ว และเป็นปัจจุบัน</p>
+          <p>ข้อมูลที่บันทึกจะช่วยให้ รพ.สต. และเจ้าหน้าที่สาธารณสุขเห็นภาพรวมของประชาชนในตำบลคำใหญ่ เช่น จำนวนประชากร ผู้สูงอายุ ผู้พิการ ผู้มีโรคประจำตัว และประเภทการอยู่อาศัย</p>
+        </article>
+
+        <article id="benefits" class="card">
+          <h2>2. ประโยชน์และความสำคัญ</h2>
+          <div class="check-grid">
+            <div class="check"><strong>ลดงานเอกสาร</strong>ไม่ต้องจดซ้ำหลายรอบ ลดโอกาสข้อมูลหาย</div>
+            <div class="check"><strong>บันทึกได้ทันที</strong>ใช้มือถือบันทึกข้อมูลภาคสนามได้เลย</div>
+            <div class="check"><strong>ข้อมูลเป็นระบบ</strong>แยกตามบ้านเลขที่ หมู่บ้าน และผู้บันทึก</div>
+            <div class="check"><strong>วางแผนดูแลสุขภาพ</strong>ค้นหากลุ่มเป้าหมายสำคัญได้รวดเร็ว</div>
+          </div>
+          <ol>
+            <li>ช่วยคำนวณอายุให้อัตโนมัติจากวันเดือนปีเกิด</li>
+            <li>ช่วยค้นหาผู้สูงอายุ ติดบ้าน ติดเตียง ผู้พิการ และผู้มีโรคประจำตัว</li>
+            <li>อสม. เห็นเฉพาะข้อมูลที่ตนเองบันทึก ช่วยรักษาความเป็นส่วนตัว</li>
+            <li>เจ้าหน้าที่ รพ.สต. เห็นภาพรวมทุกหมู่บ้านเพื่อใช้วางแผนบริการ</li>
+          </ol>
+        </article>
+
+        <article id="login" class="card">
+          <h2>3. การเข้าสู่ระบบ</h2>
+          <ol>
+            <li>เปิดลิงก์เว็บแอพที่เจ้าหน้าที่ รพ.สต. แจ้งให้</li>
+            <li>กรอกชื่อผู้ใช้</li>
+            <li>กรอกรหัสผ่าน</li>
+            <li>กดปุ่ม <code>เข้าสู่ระบบ</code></li>
+          </ol>
+          <p class="note">หากเข้าสู่ระบบไม่ได้ ให้ตรวจสอบชื่อผู้ใช้และรหัสผ่านอีกครั้ง หรือแจ้งเจ้าหน้าที่ รพ.สต.บ้านคำใหญ่</p>
+        </article>
+
+        <article id="register" class="card">
+          <h2>4. การสมัครใช้งานสำหรับ อสม.</h2>
+          <ol>
+            <li>เปิดหน้าเว็บแอพ</li>
+            <li>กดแท็บ <code>สมัครใช้งาน</code></li>
+            <li>อ่านตัวอย่างการกรอกข้อมูลบนหน้าจอ</li>
+            <li>กรอกคำนำหน้า ชื่อ นามสกุล และเบอร์โทร</li>
+            <li>เลือกหมู่บ้านที่ตนเองรับผิดชอบ</li>
+            <li>เลือกประเภทผู้ใช้เป็น <code>อสม.</code></li>
+            <li>ตั้งชื่อผู้ใช้ เช่น <code>somjai07</code></li>
+            <li>ตั้งรหัสผ่าน แล้วกด <code>ส่งคำขอสมัคร</code></li>
+          </ol>
+          <p class="lead">กรณีที่ท่านเคยสมัครใช้งานแอพบริหารจัดการโรคเบาหวานแล้ว สามารถใช้ <code>username</code> เดิมเข้าใช้งานระบบนี้ได้เลย</p>
+          <p>รหัสผ่านเข้าใช้งานเบื้องต้นคือ <code>123456</code> เมื่อเข้าใช้งานได้แล้ว ควรเปลี่ยนเป็นรหัสผ่านใหม่ทันที เพื่อป้องกันไม่ให้ผู้อื่นเข้าใช้บัญชีของท่าน</p>
+          <p class="note">ควรจดรหัสผ่านใหม่ไว้ในที่ปลอดภัย และไม่ควรบอกรหัสผ่านให้ผู้อื่นทราบ</p>
+          <p class="note">หลังสมัครแล้ว ต้องรอเจ้าหน้าที่ รพ.สต. อนุมัติบัญชีก่อน จึงจะเข้าใช้งานได้</p>
+        </article>
+
+        <article id="home" class="card">
+          <h2>5. หน้าหลักของ อสม.</h2>
+          <p>เมื่อ อสม. เข้าสู่ระบบแล้ว ระบบจะแสดงเมนูสำหรับบันทึกบ้านและประชาชน โดย อสม. จะเห็นเฉพาะบ้านและประชาชนที่ตนเองบันทึกเท่านั้น</p>
+          <p>เจ้าหน้าที่ รพ.สต. และผู้ดูแลระบบจะเห็นข้อมูลรวมทุกหมู่บ้าน เพื่อใช้ตรวจสอบและสรุปรายงาน</p>
+        </article>
+
+        <article id="house" class="card">
+          <h2>6. ขั้นตอนการบันทึกบ้านเลขที่</h2>
+          <p class="lead">ก่อนบันทึกประชาชน ต้องสร้างบ้านเลขที่ก่อนทุกครั้ง</p>
+          <ol>
+            <li>กดปุ่ม <code>เพิ่มบ้านเลขที่</code></li>
+            <li>กรอกบ้านเลขที่ เช่น <code>12/3</code></li>
+            <li>เลือกหมู่บ้าน</li>
+            <li>กรอกรายละเอียดที่อยู่เพิ่มเติม ถ้ามี</li>
+            <li>ถ้าต้องการบันทึกพิกัด ให้กด <code>ดึงพิกัดปัจจุบัน</code></li>
+            <li>กด <code>บันทึกบ้านเลขที่</code></li>
+          </ol>
+          <p class="note">ระบบมีการป้องกันบ้านเลขที่ซ้ำในหมู่บ้านเดียวกัน หากมีบ้านเลขที่นี้อยู่แล้ว ระบบจะแจ้งเตือน</p>
+
+          <h3>การแก้ไขหรือลบบ้านเลขที่</h3>
+          <ol>
+            <li>ไปที่รายการบ้าน</li>
+            <li>เลือกบ้านเลขที่ที่ต้องการ</li>
+            <li>กด <code>แก้ไข</code> เพื่อปรับข้อมูลบ้าน</li>
+            <li>กด <code>ลบ</code> หากต้องการลบบ้านเลขที่</li>
+          </ol>
+          <p class="note">เมื่อลบบ้านเลขที่ ระบบจะลบข้อมูลประชาชนที่อยู่ในบ้านหลังนั้นด้วย ควรตรวจสอบก่อนทุกครั้ง</p>
+        </article>
+
+        <article id="person" class="card">
+          <h2>7. ขั้นตอนการเพิ่มประชาชนในบ้าน</h2>
+          <ol>
+            <li>ไปที่รายการบ้าน</li>
+            <li>กดปุ่ม <code>ประชาชน</code> หรือเปิดบ้านเลขที่ที่ต้องการ</li>
+            <li>กด <code>เพิ่มประชาชน</code></li>
+            <li>กรอกข้อมูลประชาชนให้ครบถ้วน</li>
+            <li>ระบบจะคำนวณอายุให้อัตโนมัติ</li>
+            <li>กด <code>บันทึกประชาชน</code></li>
+          </ol>
+          <h3>ข้อมูลที่ควรกรอก</h3>
+          <ul>
+            <li>เลขบัตรประชาชน 13 หลัก ถ้ามี</li>
+            <li>คำนำหน้า ชื่อ นามสกุล</li>
+            <li>เพศ วันเกิด เดือนเกิด ปีเกิด พ.ศ.</li>
+            <li>โรคประจำตัว</li>
+            <li>พิการหรือไม่พิการ</li>
+            <li>ประเภทการอยู่อาศัย</li>
+            <li>วันที่ปรับปรุงข้อมูล</li>
+          </ul>
+          <p class="note">ระบบช่วยตรวจเลขบัตรซ้ำ และชื่อ-นามสกุล-วันเกิดซ้ำในบ้านเดียวกัน</p>
+        </article>
+
+        <article id="elderly" class="card">
+          <h2>8. การบันทึกข้อมูลผู้สูงอายุ</h2>
+          <p>หากประชาชนมีอายุ 60 ปีขึ้นไป ระบบจะแสดงช่องประเภทผู้สูงอายุให้เลือก</p>
+          <ol>
+            <li><code>ติดสังคม</code> ผู้สูงอายุช่วยเหลือตนเองได้ และร่วมกิจกรรมในชุมชนได้</li>
+            <li><code>ติดบ้าน</code> ผู้สูงอายุออกนอกบ้านลำบาก ต้องมีคนช่วยเหลือบางส่วน</li>
+            <li><code>ติดเตียง</code> ผู้สูงอายุอยู่บนเตียงเป็นหลัก ช่วยเหลือตนเองได้น้อยหรือไม่ได้</li>
+          </ol>
+        </article>
+
+        <article id="residence" class="card">
+          <h2>9. ประเภทการอยู่อาศัย</h2>
+          <p>ให้เลือกข้อมูลให้ตรงกับความเป็นจริง เพราะใช้สรุปจำนวนประชากรที่อยู่จริงในพื้นที่</p>
+          <ol>
+            <li><code>มีชื่อในทะเบียนบ้านและอยู่จริง</code></li>
+            <li><code>มีชื่อในทะเบียนบ้านแต่ตัวไม่อยู่</code></li>
+            <li><code>ไม่มีชื่อในทะเบียนบ้านแต่ตัวอยู่จริง</code></li>
+            <li><code>ย้ายออกนอกเขตแล้ว</code></li>
+          </ol>
+        </article>
+
+        <article id="search" class="card">
+          <h2>10. การค้นหาและกรองข้อมูล</h2>
+          <p>อสม. สามารถค้นหาและกรองข้อมูลเพื่อดูแลกลุ่มเป้าหมายได้รวดเร็วขึ้น</p>
+          <ul>
+            <li>ค้นบ้านเลขที่</li>
+            <li>ค้นชื่อประชาชน</li>
+            <li>กรองผู้สูงอายุ</li>
+            <li>กรองผู้พิการ</li>
+            <li>กรองผู้มีโรคประจำตัว</li>
+            <li>กรองผู้สูงอายุติดบ้านหรือติดเตียง</li>
+            <li>กรองตามสถานะตรวจสอบข้อมูล</li>
+          </ul>
+
+          <h3>การแก้ไขหรือลบข้อมูลประชาชน</h3>
+          <ol>
+            <li>เปิดบ้านเลขที่ที่ต้องการ</li>
+            <li>เลือกประชาชนในบ้าน</li>
+            <li>กด <code>แก้ไข</code> เพื่อปรับข้อมูล</li>
+            <li>กด <code>ลบ</code> หากต้องการลบรายชื่อประชาชน</li>
+          </ol>
+        </article>
+
+        <article id="map" class="card">
+          <h2>11. การบันทึกพิกัดบ้าน</h2>
+          <p>การบันทึกพิกัดบ้านช่วยให้เจ้าหน้าที่สามารถดูตำแหน่งบ้านใน Google Maps ได้</p>
+          <ol>
+            <li>เปิดฟอร์มเพิ่มหรือแก้ไขบ้าน</li>
+            <li>กด <code>ดึงพิกัดปัจจุบัน</code></li>
+            <li>อนุญาตให้มือถือเข้าถึงตำแหน่ง</li>
+            <li>ตรวจสอบว่าค่าละติจูดและลองจิจูดขึ้นในช่อง</li>
+            <li>กด <code>บันทึกบ้านเลขที่</code></li>
+          </ol>
+          <p class="note">ควรกดดึงพิกัดขณะอยู่บริเวณบ้านหลังนั้น เพื่อให้ตำแหน่งแม่นยำ</p>
+        </article>
+
+        <article id="install" class="card">
+          <h2>12. การติดตั้งแอพบนมือถือ</h2>
+          <ol>
+            <li>เปิดเว็บแอพบนมือถือผ่านลิงก์ Web App หรือ HTTPS</li>
+            <li>กดปุ่ม <code>ติดตั้งแอพ</code></li>
+            <li>กดยืนยันการติดตั้งตามที่มือถือแสดง</li>
+            <li>หลังติดตั้งแล้ว จะมีไอคอนแอพบนหน้าจอมือถือ</li>
+          </ol>
+          <p class="note">iPhone หรือ iPad อาจต้องกดปุ่ม Share แล้วเลือก Add to Home Screen</p>
+
+          <h3>การเปลี่ยนรหัสผ่าน</h3>
+          <ol>
+            <li>กดปุ่มโปรไฟล์</li>
+            <li>กรอกรหัสผ่านเดิม</li>
+            <li>กรอกรหัสผ่านใหม่</li>
+            <li>กดยืนยัน</li>
+          </ol>
+        </article>
+
+        <article id="summary" class="card">
+          <h2>13. สรุปขั้นตอนสั้น</h2>
+          <ol>
+            <li>เข้าสู่ระบบ</li>
+            <li>เพิ่มบ้านเลขที่</li>
+            <li>เปิดบ้านเลขที่</li>
+            <li>เพิ่มประชาชนในบ้าน</li>
+            <li>ตรวจสอบข้อมูล</li>
+            <li>แก้ไขเมื่อมีข้อมูลเปลี่ยนแปลง</li>
+            <li>บันทึกข้อมูลให้เป็นปัจจุบันอยู่เสมอ</li>
+          </ol>
+          <p class="lead">ข้อมูลที่ อสม. บันทึกคือฐานสำคัญในการดูแลสุขภาพประชาชนในพื้นที่ ช่วยให้ รพ.สต. วางแผนบริการ ค้นหากลุ่มเสี่ยง และติดตามประชาชนที่ต้องได้รับการดูแลเป็นพิเศษได้แม่นยำขึ้น</p>
+        </article>
+      </section>
+    </div>
+
+    <footer class="footer">
+      copyright งานสารสนเทศ โรงพยาบาลส่งเสริมสุขภาพตำบลบ้านคำใหญ่
+    </footer>
+  </main>
+</body>
+</html>

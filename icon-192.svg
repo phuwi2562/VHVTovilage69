@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-label="คญ">
+  <rect width="192" height="192" rx="42" fill="#0f766e"/>
+  <path d="M45 92 96 50l51 42v50a10 10 0 0 1-10 10H55a10 10 0 0 1-10-10V92Z" fill="#e5f4f1"/>
+  <path d="M76 152v-42h40v42" fill="#0f766e"/>
+  <text x="96" y="96" text-anchor="middle" font-family="Tahoma, sans-serif" font-size="34" font-weight="700" fill="#0f766e">คญ</text>
+</svg>
